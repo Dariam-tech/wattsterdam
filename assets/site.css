@@ -418,3 +418,8 @@ details.advanced[open]{padding-bottom:20px}
 @media (max-width:1023px){.m-hide{display:none}.with{font-size:13.5px}.undo{padding:0 6px;font-size:13.5px;white-space:nowrap}}
 @media (min-width:1024px){.roofctl{left:14px;transform:none}}
 .rc-addall{white-space:nowrap}
+.stage .hint{color:var(--white)}
+.card-top{display:flex;align-items:center;gap:6px;flex:none}
+.card-top .btn{min-height:44px;padding:0 14px}
+.close{width:44px;padding:0;display:grid;place-items:center}
+@media (min-width:1024px){.card-m{display:block}.wd-right:has(.card-m) .palette{display:none}.card-m~.next{display:flex}.item-card{padding:16px 18px}}
