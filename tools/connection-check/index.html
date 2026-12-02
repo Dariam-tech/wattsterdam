@@ -23,28 +23,34 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <meta property="article:modified_time" content="2026-10-27">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a 3x25A connection enough for a heat pump and an EV charger?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes, if the EV charger has a load balancer. A 3x25A connection gives about 17 kW; a hybrid heat pump, induction stove and 11 kW charger with a load balancer peak around 10.5 kW. Without a load balancer the same set can exceed 20 kW."}}, {"@type": "Question", "name": "Can a 1x35A connection handle a heat pump?", "acceptedAnswer": {"@type": "Answer", "text": "A hybrid heat pump fits on a 1x35A (about 8 kW) connection only tightly, and adding an induction stove usually exceeds it. An upgrade or a hybrid without induction is often needed."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wattsterdam", "item": "https://www.wattsterdam.nl/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.wattsterdam.nl/#builder"}, {"@type": "ListItem", "position": 3, "name": "Will your connection handle it?", "item": "https://www.wattsterdam.nl/tools/connection-check/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Will your connection handle it?", "url": "https://www.wattsterdam.nl/tools/connection-check/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
 
+
+
+<main>
+<div class="top-band aurora drift on-dark">
 <header class="site-header">
   <div class="container header-row">
     <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
-    <nav class="site-nav" aria-label="Main"><a href="/#builder" class="m-show">Check my bill</a><a href="/tools/solar-battery/">Exact calculator</a><a href="/tools/connection-check/" aria-current="page">Connection check</a><a href="/#guides">Guides</a></nav>
+    <nav class="site-nav" aria-label="Main"><a href="/tools/solar-battery/">Exact calculator</a><a href="/tools/connection-check/" aria-current="page">Connection check</a><a href="/#guides">Guides</a><a class="cta" href="/#builder">Check my bill</a></nav>
   </div>
 </header>
-
-<main>
 <div class="container page-hero">
   <h1>Will your connection handle it?</h1>
   <p class="lede">Heat pumps and EV chargers don't always need a heavier connection on their own — the problem is usually everything running at once.</p>
   <p class="updated">Calculator. Last updated 27 October 2026.</p>
 </div>
+</div>
+<div class="page-body">
 <div class="container calc">
   <div class="calc-inputs panel">
 
@@ -90,7 +96,7 @@
       <label for="induction">Induction stove</label>
     </div>
   </div>
-  <div class="calc-result panel">
+  <div class="calc-result panel dark-card on-dark">
     <div id="result" class="verdict" aria-live="polite"></div>
 
     <div class="partner-box" data-partner="installer" hidden>
@@ -148,9 +154,10 @@
   <p>It adds a 3 kW baseline for everyday appliances, 3.5 kW for an induction stove, the heat pump's peak draw and the EV charger's power (zero if a load balancer is fitted), then compares the total with your connection's capacity. Up to 80% of capacity counts as comfortable, 80 to 100% as tight, and above 100% as likely to exceed. It's a rough estimate, not an official assessment; an installer can confirm your specific setup.</p>
 </section>
 </div>
+</div>
 </main>
 
-<footer class="site-footer on-dark">
+<footer class="site-footer aurora on-dark">
   <div class="container footer-grid">
     <div>
       <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>

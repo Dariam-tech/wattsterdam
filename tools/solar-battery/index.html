@@ -23,28 +23,34 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <meta property="article:modified_time" content="2026-10-28">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much more will I pay when saldering ends in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Only the part that is netted today is affected: the smaller of what you take from the grid and what you feed back. A home that takes 2,200 kWh and feeds back 2,700 kWh pays about €284 more per year from 1 January 2027 at the legal minimum feed-in payment, or about €226 at 9 cents per kWh. That includes lower feed-in costs: about €0.055 per kWh in 2027 instead of about €0.11 in 2026."}}, {"@type": "Question", "name": "What is the minimum feed-in payment from 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Until 2030 suppliers must pay at least 50% of the price you pay for electricity without energy tax and VAT (ACM). At an average all-in rate of €0.26 per kWh that is about €0.06 per kWh."}}, {"@type": "Question", "name": "Does a home battery pay off after saldering ends?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. A 10 kWh battery costs about €3,300 to €7,000 installed, and Milieu Centraal concludes a home battery will most likely not pay for itself through savings on the electricity bill."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wattsterdam", "item": "https://www.wattsterdam.nl/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.wattsterdam.nl/#builder"}, {"@type": "ListItem", "position": 3, "name": "How much more will you pay in 2027?", "item": "https://www.wattsterdam.nl/tools/solar-battery/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "How much more will you pay in 2027?", "url": "https://www.wattsterdam.nl/tools/solar-battery/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
 
+
+
+<main>
+<div class="top-band aurora drift on-dark">
 <header class="site-header">
   <div class="container header-row">
     <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
-    <nav class="site-nav" aria-label="Main"><a href="/#builder" class="m-show">Check my bill</a><a href="/tools/solar-battery/" aria-current="page">Exact calculator</a><a href="/tools/connection-check/">Connection check</a><a href="/#guides">Guides</a></nav>
+    <nav class="site-nav" aria-label="Main"><a href="/tools/solar-battery/" aria-current="page">Exact calculator</a><a href="/tools/connection-check/">Connection check</a><a href="/#guides">Guides</a><a class="cta" href="/#builder">Check my bill</a></nav>
   </div>
 </header>
-
-<main>
 <div class="container page-hero">
   <h1>How much more will you pay in 2027?</h1>
-  <p class="lede">Not your full bill — nobody can know that without your exact contract. This shows the <em>increase</em> caused by the saldering change itself, and how much of it a battery would offset.</p>
+  <p class="lede">Your exact 2027 increase, from two numbers on your yearly bill.</p>
   <p class="updated">Calculator. Last updated 14 November 2026.</p>
 </div>
+</div>
+<div class="page-body">
 <div class="container calc">
   <div class="calc-inputs panel">
     <p class="hint field">You need two numbers from your yearly bill (jaarafrekening). Both are measured at your meter.</p>
@@ -102,10 +108,11 @@
       </div>
     </details>
   </div>
-  <div class="calc-result panel">
+  <div class="calc-result panel dark-card on-dark">
     <div class="big-result" aria-live="polite">
       <span class="label">You'll pay about</span>
-      <div class="label-arrow" data-dir="up"><span class="la-num" id="extra">+€284</span><span class="la-words"><span id="extra-words">more a year</span><span>from 2027</span></span></div>
+      <div class="result-num"><span class="la-num" id="extra">+€284</span><span class="chip up" id="extra-chip"><span id="extra-words">more a year</span>&nbsp;from 2027</span></div>
+      <p class="hint">Not your full bill: only the increase caused by the 2027 change, and how much of it a battery would offset.</p>
       <p id="explain">from 2027, because what you feed back is no longer netted against what you take from the grid.</p>
     </div>
     <div data-needs-profile hidden>
@@ -201,9 +208,10 @@
   </ul>
 </section>
 </div>
+</div>
 </main>
 
-<footer class="site-footer on-dark">
+<footer class="site-footer aurora on-dark">
   <div class="container footer-grid">
     <div>
       <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
