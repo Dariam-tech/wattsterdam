@@ -90,10 +90,10 @@
     var extra = salderingEffect + feeChange;
 
     setText('extra', (extra < 0 ? '' : '+') + eur(extra));
-    var arrow = document.querySelector('.big-result .label-arrow');
-    if (arrow) {
+    var chip = document.getElementById('extra-chip');
+    if (chip) {
       var dir = extra > 20 ? 'up' : extra < -20 ? 'down' : 'flat';
-      arrow.setAttribute('data-dir', dir);
+      chip.className = 'chip ' + dir;
       if (dir === 'down') setText('extra', eur(-extra));
       setText('extra-words', dir === 'down' ? 'less a year' : dir === 'up' ? 'more a year' : 'a year, about the same');
     }
