@@ -94,7 +94,7 @@
       <button type="button" class="edit" aria-expanded="false" aria-controls="home-edit">Edit</button>
     </div>
     <section id="home-edit" class="home-full glass" aria-label="Your home now">
-      <div class="row type-row"><span class="lbl">Your home now</span>
+      <div class="row type-row"><span class="lbl panel-title">Your home now</span>
       <div class="seg" role="group" aria-label="Type of home">
         <button type="button" aria-pressed="false">Apartment</button><button type="button" aria-pressed="true">Terraced</button><button type="button" aria-pressed="false">Detached</button>
       </div></div>
@@ -146,7 +146,7 @@
           </div>
         
           <div class="tile" data-state="off" data-disabled="false">
-            <button type="button" class="t-main" aria-pressed="false" aria-disabled="false"><span class="t-top"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"></path><path d="M6.6 6.6a8 8 0 1 0 10.8 0"></path></svg></span><span class="t-badge add">+ Try</span></span><span class="t-name">Auto switch-off</span><span class="t-line">€10 a year</span><span class="t-sub"></span></button>
+            <button type="button" class="t-main" aria-pressed="false" aria-disabled="false"><span class="t-top"><span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"></path><path d="M6.6 6.6a8 8 0 1 0 10.8 0"></path></svg></span><span class="t-badge add">+ Try</span></span><span class="t-name">Auto switch-off</span><span class="t-line">Saves €10 a year</span><span class="t-sub"></span></button>
             <button type="button" class="t-more" aria-label="Details and options for Auto switch-off" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
           </div>
         
@@ -192,7 +192,7 @@
 <sc-if value="{{ battery_apartment }}" hint-placeholder-val="{{ false }}"><div class="glow" data-on="{{ glow_battery }}"><svg width="358" height="260" viewBox="0 0 358 260" aria-hidden="true"><polygon points="199.4,192.9 193.1,196.5 193.1,183.5 199.4,179.8" fill="#26343a"></polygon><polygon points="190.9,195.2 193.1,196.5 193.1,183.5 190.9,182.2" fill="#3d4c52"></polygon><polygon points="197.2,178.6 199.4,179.8 193.1,183.5 190.9,182.2" fill="#2d3b40"></polygon></svg></div></sc-if>
 <sc-if value="{{ ev_apartment }}" hint-placeholder-val="{{ false }}"><div class="glow" data-on="{{ glow_ev }}"><svg width="358" height="260" viewBox="0 0 358 260" aria-hidden="true"><polygon points="189.7,204.7 187.8,205.8 187.8,192.7 189.7,191.6" fill="#26343a"></polygon><polygon points="185.9,204.7 187.8,205.8 187.8,192.7 185.9,191.6" fill="#3d4c52"></polygon><polygon points="187.8,190.5 189.7,191.6 187.8,192.7 185.9,191.6" fill="#2d3b40"></polygon><polygon points="216.7,223.7 204.7,230.6 204.7,226.7 216.7,219.8" fill="#c9cfd6"></polygon><polygon points="215.7,222.1 205.7,227.9 205.7,227.2 215.7,221.4" fill="#c8423b"></polygon><polygon points="187.8,204.2 188.7,204.0 176.8,210.9 175.9,211.1" fill="#f2f3f5"></polygon><polygon points="188.7,204.0 195.0,206.7 183.1,213.6 176.8,210.9" fill="#f2f3f5"></polygon><polygon points="195.0,206.7 199.7,205.5 187.8,212.4 183.1,213.6" fill="#1d2731"></polygon><polygon points="199.7,205.5 206.6,209.2 194.7,216.1 187.8,212.4" fill="#1d2731"></polygon><polygon points="206.6,209.2 215.1,217.9 203.2,224.8 194.7,216.1" fill="#1d2731"></polygon><polygon points="215.1,217.9 216.7,219.8 204.7,226.7 203.2,224.8" fill="#f2f3f5"></polygon><polygon points="175.9,214.0 175.9,211.1 176.8,210.9 183.1,213.6 187.8,212.4 194.7,216.1 203.2,224.8 204.7,226.7 204.7,230.6" fill="#dfe3e8" stroke="#b9c1c9" stroke-width="0.6"></polygon><polygon points="184.0,213.7 188.1,213.2 194.4,216.6 200.7,223.2" fill="#1d2731"></polygon><polygon points="184.0,218.6 183.9,217.5 183.4,216.4 182.6,215.4 181.8,214.7 180.9,214.4 180.2,214.5 179.7,215.1 179.5,216.0 179.7,217.1 180.2,218.2 180.9,219.2 181.8,219.9 182.6,220.2 183.4,220.1 183.9,219.5" fill="#1b1f22"></polygon><polygon points="183.0,218.1 182.9,217.4 182.6,216.8 182.2,216.3 181.7,215.9 181.2,215.7 180.8,215.8 180.5,216.1 180.4,216.6 180.5,217.2 180.8,217.8 181.2,218.4 181.7,218.8 182.2,218.9 182.6,218.9 182.9,218.6" fill="#9aa3ab"></polygon><polygon points="201.0,228.4 200.8,227.3 200.3,226.2 199.6,225.2 198.7,224.5 197.9,224.2 197.1,224.3 196.6,224.9 196.5,225.8 196.6,226.9 197.1,228.0 197.9,229.0 198.7,229.7 199.6,230.0 200.3,229.8 200.8,229.3" fill="#1b1f22"></polygon><polygon points="199.9,227.8 199.8,227.2 199.5,226.6 199.1,226.1 198.7,225.7 198.2,225.5 197.8,225.6 197.5,225.9 197.4,226.4 197.5,227.0 197.8,227.6 198.2,228.2 198.7,228.6 199.1,228.7 199.5,228.7 199.8,228.3" fill="#9aa3ab"></polygon></svg></div></sc-if>
       <sc-if value="{{ showCurtail }}" hint-placeholder-val="{{ false }}"><span class="stage-note">Auto switch-off on</span></sc-if>
-      <sc-for list="{{ tags }}" as="tag" hint-placeholder-count="1"><span class="stage-tag" style="{{ tag.style }}" aria-hidden="true">{{ tag.text }}</span></sc-for>
+      <sc-for list="{{ tags }}" as="tag" hint-placeholder-count="1"><span class="tag-line" style="{{ tag.line }}" aria-hidden="true"></span><span class="tag-spot" style="{{ tag.spot }}" aria-hidden="true"></span></sc-for><sc-for list="{{ tags }}" as="tag" hint-placeholder-count="1"><span class="stage-tag" style="{{ tag.style }}" aria-hidden="true">{{ tag.text }}</span></sc-for>
     </div>
     <p class="caption"><b>{{ captionType }}</b> Independent, public data only, and nothing you enter leaves your device.</p>
   </div>
@@ -214,10 +214,10 @@
 
     <div class="home glass">
       <span><span class="lbl">Your home now</span><span class="val">{{ summary }}</span></span>
-      <button type="button" class="edit" aria-expanded="{{ editExpanded }}" aria-controls="home-edit" onClick="{{ toggleEdit }}">Edit</button>
+      <button type="button" class="edit" aria-expanded="{{ editExpanded }}" aria-controls="home-edit" onClick="{{ toggleEdit }}">{{ editLabel }}</button>
     </div>
     <section id="home-edit" class="{{ editOpen }}" aria-label="Your home now">
-      <div class="row type-row"><span class="lbl">Your home now</span>
+      <div class="row type-row"><span class="lbl panel-title">Your home now</span>
       <div class="seg" role="group" aria-label="Type of home">
         <sc-for list="{{ types }}" as="ty" hint-placeholder-count="3"><button type="button" aria-pressed="{{ ty.pressed }}" onClick="{{ ty.pick }}">{{ ty.label }}</button></sc-for>
       </div></div>
@@ -463,7 +463,7 @@ class Component extends DCLogic {
     };
     var KEYS = ['solar', 'battery', 'heat', 'ebo', 'ev', 'curtail'];
     var NAMES = { solar: 'Solar panels', battery: 'Home battery', heat: 'Heat pump', ebo: 'E-boiler', ev: 'Electric car', curtail: 'Auto switch-off' };
-    var HINT = { solar: 'Make your own power', battery: 'Store solar power', heat: 'Hybrid or all-electric', ebo: 'Hot water from solar', ev: '15,000 km a year', curtail: items[5].v1.replace('/yr', ' a year') };
+    var HINT = { solar: 'Make your own power', battery: 'Store solar power', heat: 'Hybrid or all-electric', ebo: 'Hot water from solar', ev: '15,000 km a year', curtail: 'Saves ' + items[5].v1.replace('/yr', ' a year') };
     function haveLine(k) {
       if (k === 'solar') return 'You have ' + today.panels;
       if (k === 'heat') return 'You have a ' + (today.heat === 'hybrid' ? 'hybrid' : 'all-electric');
@@ -473,7 +473,7 @@ class Component extends DCLogic {
       if (!has[k][1]) return 'Without it';
       if (k === 'ev') return it.v1 + ' electricity';
       if (k === 'solar' && today.solar) return plan.panels + ' panels';
-      if (k === 'heat') return (plan.heat === 'hybrid' ? 'Hybrid' : 'All-electric') + ': saves ' + it.v1;
+      if (k === 'heat') return 'Saves ' + it.v1;
       return (it.k1 === 'Costs' ? 'Costs ' : 'Saves ') + it.v1;
     }
     function subLine(k, it) {
@@ -497,10 +497,10 @@ class Component extends DCLogic {
         tap: function () {
           if (disabled) return;
           if (state === 'trying') { revert[k](); return; }
-          if (state === 'have') { self.setState({ open: open ? null : k }); return; }
+          if (state === 'have') { self.setState({ open: open ? null : k }); if (!open) focusDetail(); return; }
           track('tile_try', { what: k }); add[k]();
         },
-        more: function () { self.setState({ open: open ? null : k }); },
+        more: function () { self.setState({ open: open ? null : k }); if (!open) focusDetail(); },
         moreLabel: (open ? 'Hide details for ' : 'Details and options for ') + NAMES[k], expanded: String(open) };
     });
     var openIdx = KEYS.indexOf(s.open), openItem = openIdx >= 0 ? items[openIdx] : null;
@@ -509,7 +509,11 @@ class Component extends DCLogic {
     var tagAt = { solar: 'roof', battery: 'wall', heat: 'garden', ebo: 'eboiler', ev: 'drive' };
     var TAG = { solar: 'Solar panels', battery: 'Battery', heat: 'Heat pump', ebo: 'E-boiler', ev: 'Electric car' };
     var tags = KEYS.filter(function (k) { return tagAt[k] && changed[k] && has[k][1]; }).map(function (k) {
-      var a = g.anchors[tagAt[k]]; return { text: TAG[k], style: 'left: ' + a[0] + 'px; top: ' + (a[1] - 18) + 'px;' };
+      var a = g.anchors[tagAt[k]], l = g.labels[tagAt[k]];
+      var dx = a[0] - l[0], dy = a[1] - l[1], len = Math.sqrt(dx * dx + dy * dy), ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      return { text: TAG[k], style: 'left: ' + l[0] + 'px; top: ' + l[1] + 'px;',
+        line: 'left: ' + l[0] + 'px; top: ' + l[1] + 'px; width: ' + len.toFixed(1) + 'px; transform: rotate(' + ang.toFixed(1) + 'deg);',
+        spot: 'left: ' + (a[0] - 4) + 'px; top: ' + (a[1] - 4) + 'px;' };
     });
 
     // ----- result -----
@@ -536,7 +540,7 @@ class Component extends DCLogic {
       evDayPressed: String(plan.evDay), evEveningPressed: String(!plan.evDay),
       setDay: function () { setPlan({ evDay: true }); }, setEvening: function () { setPlan({ evDay: false }); },
       haves: toggles.filter(function (t, n) { return n > 0; }),
-      editOpen: s.editOpen ? 'home-full glass open' : 'home-full glass', editExpanded: String(!!s.editOpen),
+      editOpen: s.editOpen ? 'home-full glass open' : 'home-full glass', editExpanded: String(!!s.editOpen), editLabel: s.editOpen ? 'Done' : 'Edit',
       toggleEdit: function () { self.setState({ editOpen: !s.editOpen }); },
       summary: summary,
       today26: eur(t0.b26), today27: eur(t0.b27), n26: Math.round(t0.b26 / 10) * 10, n27: Math.round(t0.b27 / 10) * 10,
@@ -606,6 +610,11 @@ function fit() {
   var z = Math.max(0.4, Math.min((st.clientWidth - 24) / 358, (st.clientHeight - pad) / 260, 1.9));
   sc.style.setProperty('--s', z.toFixed(3));
   sc.style.setProperty('--inv', String(Math.min(1.4, 1 / z)));
+}
+function focusDetail() {
+  var d = document.getElementById('tile-detail'), h = d && d.querySelector('h3'); if (!h) return;
+  h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+  d.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'nearest' });
 }
 var lastNums = {};
 function fmt(v) { return (v < 0 ? '−€' : '€') + Math.abs(Math.round(v)).toLocaleString('en-GB'); }
