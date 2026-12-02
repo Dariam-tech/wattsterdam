@@ -23,112 +23,81 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <meta property="article:modified_time" content="2026-10-27">
 </head>
 <body>
 
-<header class="site-nav">
-  <div class="wrap">
-    <a href="/" class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Wattsterdam</a>
-    <nav><a href="/">All tools</a></nav>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
+    <nav class="site-nav" aria-label="Main"><a href="/#builder" class="m-show">Check my bill</a><a href="/tools/solar-battery/">Exact calculator</a><a href="/tools/connection-check/">Connection check</a><a href="/#guides">Guides</a></nav>
   </div>
 </header>
 
-<div class="hero">
-  <span class="eyebrow">Guide</span>
+<main>
+<div class="container page-hero">
   <h1>How to find your connection type</h1>
   <p class="lede">You need this for the connection calculator. It's printed right on your equipment — you just need to know where to look. Takes about 2 minutes.</p>
+  <p class="updated">Guide.</p>
 </div>
-
-<div class="wrap" style="max-width: 760px; padding-bottom: 60px;">
-
-  <div class="card" style="margin-bottom: 24px;">
-    <h2 style="font-size: 18px;">1. Find your meter cupboard</h2>
-    <p style="color: var(--ink-soft);">Dutch homes call this the <em>meterkast</em>. It's usually a narrow cupboard near the front door, in the hallway, or in the garage/basement of older homes. You're looking for a grey or white metal box containing your smart meter and a row of switches.</p>
-  </div>
-
-  <div class="card" style="margin-bottom: 24px;">
-    <h2 style="font-size: 18px;">2. Count the fuses in the main fuse block</h2>
-    <p style="color: var(--ink-soft); margin-bottom: 20px;">Look near the top of the cupboard for a sealed block (hoofdzekering) — don't touch the seal, but you can read it. Count how many fuse holders are bundled together:</p>
-
-    <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:600px;display:block;margin:0 auto;">
+<div class="container page-grid">
+<article class="prose">
+<ol class="steps-list">
+  <li><h2>Find your meter cupboard</h2><p>Dutch homes call this the <em>meterkast</em>. It's usually a narrow cupboard near the front door, in the hallway, or in the garage/basement of older homes. You're looking for a grey or white metal box containing your smart meter and a row of switches.</p></li>
+  <li><h2>Count the fuses in the main fuse block</h2><p>Look near the top of the cupboard for a sealed block (hoofdzekering) — don't touch the seal, but you can read it. Count how many fuse holders are bundled together:</p>
+    <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="A single-phase connection has one fuse; a three-phase connection has three fuses side by side">
       <g>
-        <rect x="20" y="10" width="280" height="230" rx="4" fill="#fff" stroke="#e2e6ec" stroke-width="1.5"/>
-        <text x="160" y="36" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#0f1b2d">1-PHASE</text>
-        <rect x="120" y="60" width="60" height="100" rx="6" fill="#f4f6f9" stroke="#1f5fbf" stroke-width="2"/>
-        <circle cx="150" cy="90" r="8" fill="#1f5fbf"/>
-        <rect x="142" y="105" width="16" height="40" fill="#1f5fbf" rx="2"/>
-        <text x="160" y="180" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4a5568">one fuse</text>
-        <text x="160" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4a5568">Usually: 1x25A or 1x35A</text>
+        <rect x="20" y="10" width="280" height="230" rx="4" fill="#fff" stroke="#c9d6c8" stroke-width="1.5"/>
+        <text x="160" y="36" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="13" font-weight="600" fill="#153b32">Single-phase</text>
+        <rect x="120" y="60" width="60" height="100" rx="6" fill="#e4ece0" stroke="#153b32" stroke-width="2"/>
+        <circle cx="150" cy="90" r="8" fill="#153b32"/>
+        <rect x="142" y="105" width="16" height="40" fill="#153b32" rx="2"/>
+        <text x="160" y="180" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="12" fill="#4a675c">one fuse</text>
+        <text x="160" y="210" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="12" fill="#4a675c">Usually: 1x25A or 1x35A</text>
       </g>
       <g>
-        <rect x="380" y="10" width="280" height="230" rx="4" fill="#fff" stroke="#e2e6ec" stroke-width="1.5"/>
-        <text x="520" y="36" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#0f1b2d">3-PHASE</text>
-        <rect x="430" y="60" width="180" height="100" rx="6" fill="#f4f6f9" stroke="#1f5fbf" stroke-width="2"/>
-        <circle cx="465" cy="90" r="8" fill="#1f5fbf"/>
-        <rect x="457" y="105" width="16" height="40" fill="#1f5fbf" rx="2"/>
-        <circle cx="520" cy="90" r="8" fill="#1f5fbf"/>
-        <rect x="512" y="105" width="16" height="40" fill="#1f5fbf" rx="2"/>
-        <circle cx="575" cy="90" r="8" fill="#1f5fbf"/>
-        <rect x="567" y="105" width="16" height="40" fill="#1f5fbf" rx="2"/>
-        <text x="520" y="180" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4a5568">three fuses, side by side</text>
-        <text x="520" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4a5568">Usually: 3x25A, 3x35A or 3x50A</text>
+        <rect x="380" y="10" width="280" height="230" rx="4" fill="#fff" stroke="#c9d6c8" stroke-width="1.5"/>
+        <text x="520" y="36" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="13" font-weight="600" fill="#153b32">Three-phase</text>
+        <rect x="430" y="60" width="180" height="100" rx="6" fill="#e4ece0" stroke="#153b32" stroke-width="2"/>
+        <circle cx="465" cy="90" r="8" fill="#153b32"/>
+        <rect x="457" y="105" width="16" height="40" fill="#153b32" rx="2"/>
+        <circle cx="520" cy="90" r="8" fill="#153b32"/>
+        <rect x="512" y="105" width="16" height="40" fill="#153b32" rx="2"/>
+        <circle cx="575" cy="90" r="8" fill="#153b32"/>
+        <rect x="567" y="105" width="16" height="40" fill="#153b32" rx="2"/>
+        <text x="520" y="180" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="12" fill="#4a675c">three fuses, side by side</text>
+        <text x="520" y="210" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="12" fill="#4a675c">Usually: 3x25A, 3x35A or 3x50A</text>
       </g>
     </svg>
-    <p class="fine-print">One fuse = single-phase. Three identical fuses bundled together = three-phase.</p>
-  </div>
-
-  <div class="card" style="margin-bottom: 24px;">
-    <h2 style="font-size: 18px;">3. Read the amperage</h2>
-    <p style="color: var(--ink-soft);">The rating is printed on the fuse holder itself — look for <strong>25A</strong>, <strong>35A</strong> or <strong>50A</strong>.</p>
-    <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;">
-      <tr style="border-bottom:1px solid var(--line);">
-        <th style="text-align:left;padding:8px 0;color:var(--ink-soft);font-weight:500;">You see</th>
-        <th style="text-align:left;padding:8px 0;color:var(--ink-soft);font-weight:500;">Your connection</th>
-      </tr>
-      <tr style="border-bottom:1px solid var(--line);">
-        <td style="padding:8px 0;" class="readout">One fuse, "25A"</td>
-        <td style="padding:8px 0;">1x25A</td>
-      </tr>
-      <tr style="border-bottom:1px solid var(--line);">
-        <td style="padding:8px 0;" class="readout">One fuse, "35A"</td>
-        <td style="padding:8px 0;">1x35A</td>
-      </tr>
-      <tr style="border-bottom:1px solid var(--line);">
-        <td style="padding:8px 0;" class="readout">Three fuses, "25A" each</td>
-        <td style="padding:8px 0;">3x25A</td>
-      </tr>
-      <tr style="border-bottom:1px solid var(--line);">
-        <td style="padding:8px 0;" class="readout">Three fuses, "35A" each</td>
-        <td style="padding:8px 0;">3x35A</td>
-      </tr>
-      <tr>
-        <td style="padding:8px 0;" class="readout">Three fuses, "50A" each</td>
-        <td style="padding:8px 0;">3x50A</td>
-      </tr>
-    </table>
-  </div>
-
-  <div class="card" style="margin-bottom: 24px;">
-    <h2 style="font-size: 18px;">Can't find it or it's not labelled?</h2>
-    <ul style="color:var(--ink-soft);padding-left:20px;">
+    <p class="fine-print">One fuse = single-phase. Three identical fuses bundled together = three-phase.</p></li>
+  <li><h2>Read the amperage</h2><p>The rating is printed on the fuse holder itself — look for <strong>25A</strong>, <strong>35A</strong> or <strong>50A</strong>.</p>
+    <div class="table-scroll"><table class="facts"><thead><tr><th>You see</th><th>Your connection</th></tr></thead><tbody><tr><td>One fuse, "25A"</td><td class="readout">1x25A</td></tr><tr><td>One fuse, "35A"</td><td class="readout">1x35A</td></tr><tr><td>Three fuses, "25A" each</td><td class="readout">3x25A</td></tr><tr><td>Three fuses, "35A" each</td><td class="readout">3x35A</td></tr><tr><td>Three fuses, "50A" each</td><td class="readout">3x50A</td></tr></tbody></table></div></li>
+</ol>
+<h2>Can't find it, or it's not labelled?</h2>
+<ul>
       <li>Check your annual bill (<em>jaarafrekening</em>) — look for <em>aansluitwaarde</em></li>
       <li>Contact your regional grid operator (Liander, Stedin, Enexis, Rendo or Coteq) — they can tell you using your address</li>
     </ul>
-  </div>
-
-  <a href="/tools/connection-check/" style="font-family:var(--font-mono);font-weight:600;font-size:15px;">← Back to the connection check</a>
-
+<p><a href="/tools/connection-check/">Back to the connection check</a></p>
+</article>
+<div class="aside-col"><aside class="next-step" aria-label="Next step"><h2>Know your connection?</h2><p>Check if it can handle a heat pump, an EV charger and induction at the same time.</p><a class="btn" href="/tools/connection-check/">Check my connection</a></aside></div>
 </div>
+</main>
 
-<footer>
-  <div class="wrap">
-    Wattsterdam is an independent project. It may earn a commission from links on this site — that never affects what we recommend.
+<footer class="site-footer on-dark">
+  <div class="container footer-grid">
+    <div>
+      <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
+      <p class="footer-tag">Dutch energy, in plain English.</p>
+      <p>Independent. Wattsterdam may earn a commission from some links; that never changes the numbers we show.</p>
+    </div>
+    <div><h2>Tools</h2><ul><li><a href="/#builder">House builder</a></li><li><a href="/tools/solar-battery/">Exact 2027 calculator</a></li><li><a href="/tools/connection-check/">Connection check</a></li></ul></div>
+    <div><h2>Guides</h2><ul><li><a href="/guides/read-your-energy-bill/">Your energy bill</a></li><li><a href="/guides/terugleverkosten/">Fees for power you send back</a></li><li><a href="/guides/home-battery-trading/">Home batteries and hourly prices</a></li><li><a href="/guides/find-your-connection/">Your connection type</a></li></ul></div>
+    <div><h2>About</h2><ul><li><span>Numbers checked 14 November 2026</span></li><li><span>© 2026 Wattsterdam</span></li></ul></div>
   </div>
 </footer>
 

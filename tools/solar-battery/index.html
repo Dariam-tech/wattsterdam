@@ -23,9 +23,8 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <meta property="article:modified_time" content="2026-10-28">
@@ -33,22 +32,22 @@
 </head>
 <body>
 
-<header class="site-nav">
-  <div class="wrap">
-    <a href="/" class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Wattsterdam</a>
-    <nav><a href="/">All tools</a></nav>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
+    <nav class="site-nav" aria-label="Main"><a href="/#builder" class="m-show">Check my bill</a><a href="/tools/solar-battery/" aria-current="page">Exact calculator</a><a href="/tools/connection-check/">Connection check</a><a href="/#guides">Guides</a></nav>
   </div>
 </header>
 
-<div class="hero">
-  <span class="eyebrow">Saldering ends 1 January 2027</span>
+<main>
+<div class="container page-hero">
   <h1>How much more will you pay in 2027?</h1>
   <p class="lede">Not your full bill — nobody can know that without your exact contract. This shows the <em>increase</em> caused by the saldering change itself, and how much of it a battery would offset.</p>
+  <p class="updated">Calculator. Last updated 14 November 2026.</p>
 </div>
-
-<div class="wrap">
-  <div class="card" style="margin-top: 20px;">
-    <p class="hint" style="margin: 0 0 16px;">You need two numbers from your yearly bill (jaarafrekening). Both are measured at your meter.</p>
+<div class="container calc">
+  <div class="calc-inputs panel">
+    <p class="hint field">You need two numbers from your yearly bill (jaarafrekening). Both are measured at your meter.</p>
     <div class="field">
       <label for="bill-import">Taken from the grid per year (levering)</label>
       <div class="input-row">
@@ -77,7 +76,8 @@
       </select>
     </div>
     </div>
-
+  </div>
+  <div class="calc-advanced">
     <details class="advanced">
       <summary>Use my own rates</summary>
       <div class="field">
@@ -95,16 +95,17 @@
         <input type="number" id="tlk-2026" inputmode="decimal" min="0" step="0.005" value="0.11">
         <p class="hint">Default: €0.11, the low end of what 2026 contracts charge per kWh fed back (€0.11 to €0.18). Set it to 0 if your contract has no feed-in costs.</p>
       </div>
-      <div class="field" style="margin-bottom: 0;">
+      <div class="field">
         <label for="tlk">Feed-in costs (terugleverkosten) in 2027, €/kWh</label>
         <input type="number" id="tlk" inputmode="decimal" min="0" step="0.005" value="0.055">
         <p class="hint">Default: €0.055, typical for 2027 fixed and variable contracts (mostly €0.045 to €0.07). Most dynamic contracts charge none. Check your supplier's "Modelcontract" page.</p>
       </div>
     </details>
-
+  </div>
+  <div class="calc-result panel">
     <div class="big-result" aria-live="polite">
       <span class="label">You'll pay about</span>
-      <span class="big-number"><span id="extra">+€284</span><small> more a year</small></span>
+      <div class="label-arrow" data-dir="up"><span class="la-num" id="extra">+€284</span><span class="la-words"><span id="extra-words">more a year</span><span>from 2027</span></span></div>
       <p id="explain">from 2027, because what you feed back is no longer netted against what you take from the grid.</p>
     </div>
     <div data-needs-profile hidden>
@@ -118,13 +119,13 @@
           <div class="bar-track"><div class="bar-fill" id="bar-battery" style="width:66%"></div></div>
         </div>
       </div>
-    <div class="big-result" style="padding-top: 12px; border-top: 1px solid var(--line); margin-top: 8px;">
+    <div class="big-result sub-result">
       <span class="label">From 2027 your exported power earns</span>
-      <span class="big-number" style="font-size: 30px;" id="export-earn">€160 a year</span>
+      <span class="big-number" id="export-earn">€160 a year</span>
       <p id="export-earn-note"></p>
     </div>
 
-    <p class="hint" style="margin-top: 0;">A battery supplies about <strong id="shifted">1,000</strong> kWh a year of stored solar power in the evening. In winter there is little surplus to store, which is why a bigger battery adds less than you might expect.</p>
+    <p class="hint">A battery supplies about <strong id="shifted">1,000</strong> kWh a year of stored solar power in the evening. In winter there is little surplus to store, which is why a bigger battery adds less than you might expect.</p>
     </div>
 
     <div class="partner-box" data-partner="battery" hidden>
@@ -134,13 +135,11 @@
       <a class="partner-btn" href="#" rel="sponsored noopener" target="_blank"></a>
     </div>
 
-    <p class="fine-print">Estimate based on a typical Dutch solar profile and usage pattern — <a href="#answer">how it works</a>. Real results depend on your roof direction, shading and usage.</p>
+    <p class="fine-print">Estimate based on a typical Dutch solar profile and usage pattern. <a href="#answer">How it works</a>. Real results depend on your roof direction, shading and usage.</p>
   </div>
 </div>
-
-<div class="wrap">
-<section class="answer" id="answer">
-  <p class="updated">Last updated 14 November 2026</p>
+<div class="container">
+<section class="prose section" id="answer">
   <h2>Quick answer</h2>
   <p>A home that takes 2,200 kWh from the grid and feeds back 2,700 kWh a year will pay <strong>about €284 more per year</strong> once saldering ends on 1 January 2027, if its supplier pays the legal minimum for what it feeds back. If the supplier pays 9 cents per kWh, a typical 2027 offer, the increase is about €226.</p>
   <p>The reason: until the end of 2026, the electricity you feed back is netted against what you take from the grid, up to the amount you take. Each netted kWh is worth your full rate of about €0.26, including energy tax and VAT. From 2027 every kWh you feed back only earns the feed-in payment, which by law is at least half the supply price excluding tax: about €0.06 per kWh at today's average prices. That costs this home about €432 a year.</p>
@@ -149,12 +148,12 @@
   <h2>Extra cost from 2027 for common homes</h2>
   <div class="table-scroll">
   <table class="facts">
-    <thead><tr><th>From the grid / fed back</th><th>Legal minimum feed-in</th><th>Feed-in 9 ct</th></tr></thead>
+    <thead><tr><th>From the grid / fed back</th><th class="n">Legal minimum feed-in</th><th class="n">Feed-in 9 ct</th></tr></thead>
     <tbody>
-      <tr><td>3,000 / 1,500 kWh</td><td>+€212</td><td>+€173</td></tr>
-      <tr><td>2,200 / 2,700 kWh</td><td>+€284</td><td>+€226</td></tr>
-      <tr><td>1,500 / 3,500 kWh</td><td>+€102</td><td>+€63</td></tr>
-      <tr><td>3,500 / 5,000 kWh</td><td>+€413</td><td>+€320</td></tr>
+      <tr><td>3,000 / 1,500 kWh</td><td class="n">+€212</td><td class="n">+€173</td></tr>
+      <tr><td>2,200 / 2,700 kWh</td><td class="n">+€284</td><td class="n">+€226</td></tr>
+      <tr><td>1,500 / 3,500 kWh</td><td class="n">+€102</td><td class="n">+€63</td></tr>
+      <tr><td>3,500 / 5,000 kWh</td><td class="n">+€413</td><td class="n">+€320</td></tr>
     </tbody>
   </table>
   </div>
@@ -202,10 +201,18 @@
   </ul>
 </section>
 </div>
+</main>
 
-<footer>
-  <div class="wrap" style="max-width: 920px;">
-    Wattsterdam is an independent project. It may earn a commission from links on this site — that never affects what we recommend.
+<footer class="site-footer on-dark">
+  <div class="container footer-grid">
+    <div>
+      <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
+      <p class="footer-tag">Dutch energy, in plain English.</p>
+      <p>Independent. Wattsterdam may earn a commission from some links; that never changes the numbers we show.</p>
+    </div>
+    <div><h2>Tools</h2><ul><li><a href="/#builder">House builder</a></li><li><a href="/tools/solar-battery/">Exact 2027 calculator</a></li><li><a href="/tools/connection-check/">Connection check</a></li></ul></div>
+    <div><h2>Guides</h2><ul><li><a href="/guides/read-your-energy-bill/">Your energy bill</a></li><li><a href="/guides/terugleverkosten/">Fees for power you send back</a></li><li><a href="/guides/home-battery-trading/">Home batteries and hourly prices</a></li><li><a href="/guides/find-your-connection/">Your connection type</a></li></ul></div>
+    <div><h2>About</h2><ul><li><span>Numbers checked 14 November 2026</span></li><li><span>© 2026 Wattsterdam</span></li></ul></div>
   </div>
 </footer>
 
