@@ -23,9 +23,8 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <meta property="article:modified_time" content="2026-10-27">
@@ -33,25 +32,25 @@
 </head>
 <body>
 
-<header class="site-nav">
-  <div class="wrap">
-    <a href="/" class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Wattsterdam</a>
-    <nav><a href="/">All tools</a></nav>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
+    <nav class="site-nav" aria-label="Main"><a href="/#builder" class="m-show">Check my bill</a><a href="/tools/solar-battery/">Exact calculator</a><a href="/tools/connection-check/" aria-current="page">Connection check</a><a href="/#guides">Guides</a></nav>
   </div>
 </header>
 
-<div class="hero">
-  <span class="eyebrow">Heat pump, EV charger, induction</span>
+<main>
+<div class="container page-hero">
   <h1>Will your connection handle it?</h1>
   <p class="lede">Heat pumps and EV chargers don't always need a heavier connection on their own — the problem is usually everything running at once.</p>
+  <p class="updated">Calculator. Last updated 27 October 2026.</p>
 </div>
-
-<div class="wrap">
-  <div class="card" style="margin-top: 20px;">
+<div class="container calc">
+  <div class="calc-inputs panel">
 
     <div class="field">
       <label for="conn">Current connection</label>
-      <p style="margin: -2px 0 8px; font-size: 13px;"><a href="/guides/find-your-connection/">Not sure what you have? 2-minute guide →</a></p>
+      <p class="field-link"><a href="/guides/find-your-connection/">Not sure what you have? Find it in 2 minutes</a></p>
       <select id="conn">
         <option value="5.75">1x25A — older home (5.75 kW)</option>
         <option value="8.05">1x35A — standard rowhouse (8.0 kW)</option>
@@ -83,15 +82,16 @@
 
     <div class="checkbox-row">
       <input type="checkbox" id="balancer">
-      <label for="balancer" style="margin:0;">Charger has a load balancer (backs off automatically when other devices draw power)</label>
+      <label for="balancer">Charger has a load balancer (backs off automatically when other devices draw power)</label>
     </div>
 
     <div class="checkbox-row">
       <input type="checkbox" id="induction" checked>
-      <label for="induction" style="margin:0;">Induction stove</label>
+      <label for="induction">Induction stove</label>
     </div>
-
-    <div id="result" class="verdict" style="margin-top: 24px;"></div>
+  </div>
+  <div class="calc-result panel">
+    <div id="result" class="verdict" aria-live="polite"></div>
 
     <div class="partner-box" data-partner="installer" hidden>
       <span class="partner-label">Partner</span>
@@ -100,26 +100,24 @@
       <a class="partner-btn" href="#" rel="sponsored noopener" target="_blank"></a>
     </div>
 
-    <p class="fine-print">Rough estimate using typical simultaneous-use assumptions, not an official assessment — an installer can confirm your specific groepenkast setup.</p>
+    <p class="fine-print">Rough estimate using typical simultaneous-use assumptions, not an official assessment. An installer can confirm your specific groepenkast setup.</p>
   </div>
 </div>
-
-<div class="wrap">
-<section class="answer" id="answer">
-  <p class="updated">Last updated 27 October 2026</p>
+<div class="container">
+<section class="prose section" id="answer">
   <h2>Quick answer</h2>
   <p>Many newer Dutch homes have a <strong>3x25A connection (about 17 kW)</strong>. That is enough for an all-electric heat pump, an induction stove and an 11 kW EV charger at the same time, <strong>as long as the charger has a load balancer</strong>. Without one, the same combination can draw over 20 kW and trip your main fuse. Older homes with a single-phase <strong>1x35A connection (about 8 kW)</strong> usually can't add a heat pump and an induction stove without an upgrade.</p>
 
   <h2>Connection sizes in Dutch homes</h2>
   <div class="table-scroll">
   <table class="facts">
-    <thead><tr><th>Connection</th><th>Capacity</th><th>Typical home</th></tr></thead>
+    <thead><tr><th>Connection</th><th class="n">Capacity</th><th>Typical home</th></tr></thead>
     <tbody>
-      <tr><td>1x25A</td><td>5.75 kW</td><td>Older apartment or small home</td></tr>
-      <tr><td>1x35A</td><td>8.0 kW</td><td>Older rowhouse</td></tr>
-      <tr><td>3x25A</td><td>17.3 kW</td><td>Many newer homes</td></tr>
-      <tr><td>3x35A</td><td>24.2 kW</td><td>Heat pump plus fast charger</td></tr>
-      <tr><td>3x50A</td><td>34.5 kW</td><td>Large all-electric home</td></tr>
+      <tr><td>1x25A</td><td class="n">5.75 kW</td><td>Older apartment or small home</td></tr>
+      <tr><td>1x35A</td><td class="n">8.0 kW</td><td>Older rowhouse</td></tr>
+      <tr><td>3x25A</td><td class="n">17.3 kW</td><td>Many newer homes</td></tr>
+      <tr><td>3x35A</td><td class="n">24.2 kW</td><td>Heat pump plus fast charger</td></tr>
+      <tr><td>3x50A</td><td class="n">34.5 kW</td><td>Large all-electric home</td></tr>
     </tbody>
   </table>
   </div>
@@ -128,13 +126,13 @@
   <h2>Common combinations</h2>
   <div class="table-scroll">
   <table class="facts">
-    <thead><tr><th>Connection</th><th>Equipment</th><th>Peak load</th><th>Verdict</th></tr></thead>
+    <thead><tr><th>Connection</th><th>Equipment</th><th class="n">Peak load</th><th>Verdict</th></tr></thead>
     <tbody>
-      <tr><td>3x25A</td><td>Hybrid heat pump, induction, 11 kW charger without load balancer</td><td>21.5 kW</td><td>Exceeds</td></tr>
-      <tr><td>3x25A</td><td>Same, with load balancer</td><td>10.5 kW</td><td>Comfortable</td></tr>
-      <tr><td>3x25A</td><td>All-electric heat pump (larger home), induction, 11 kW charger with load balancer</td><td>16.5 kW</td><td>Tight</td></tr>
-      <tr><td>1x35A</td><td>Hybrid heat pump, induction</td><td>10.5 kW</td><td>Exceeds</td></tr>
-      <tr><td>1x35A</td><td>Hybrid heat pump, gas stove</td><td>7.0 kW</td><td>Tight</td></tr>
+      <tr><td>3x25A</td><td>Hybrid heat pump, induction, 11 kW charger without load balancer</td><td class="n">21.5 kW</td><td>Exceeds</td></tr>
+      <tr><td>3x25A</td><td>Same, with load balancer</td><td class="n">10.5 kW</td><td>Comfortable</td></tr>
+      <tr><td>3x25A</td><td>All-electric heat pump (larger home), induction, 11 kW charger with load balancer</td><td class="n">16.5 kW</td><td>Tight</td></tr>
+      <tr><td>1x35A</td><td>Hybrid heat pump, induction</td><td class="n">10.5 kW</td><td>Exceeds</td></tr>
+      <tr><td>1x35A</td><td>Hybrid heat pump, gas stove</td><td class="n">7.0 kW</td><td>Tight</td></tr>
     </tbody>
   </table>
   </div>
@@ -150,10 +148,18 @@
   <p>It adds a 3 kW baseline for everyday appliances, 3.5 kW for an induction stove, the heat pump's peak draw and the EV charger's power (zero if a load balancer is fitted), then compares the total with your connection's capacity. Up to 80% of capacity counts as comfortable, 80 to 100% as tight, and above 100% as likely to exceed. It's a rough estimate, not an official assessment; an installer can confirm your specific setup.</p>
 </section>
 </div>
+</main>
 
-<footer>
-  <div class="wrap">
-    Wattsterdam is an independent project. It may earn a commission from links on this site — that never affects what we recommend.
+<footer class="site-footer on-dark">
+  <div class="container footer-grid">
+    <div>
+      <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
+      <p class="footer-tag">Dutch energy, in plain English.</p>
+      <p>Independent. Wattsterdam may earn a commission from some links; that never changes the numbers we show.</p>
+    </div>
+    <div><h2>Tools</h2><ul><li><a href="/#builder">House builder</a></li><li><a href="/tools/solar-battery/">Exact 2027 calculator</a></li><li><a href="/tools/connection-check/">Connection check</a></li></ul></div>
+    <div><h2>Guides</h2><ul><li><a href="/guides/read-your-energy-bill/">Your energy bill</a></li><li><a href="/guides/terugleverkosten/">Fees for power you send back</a></li><li><a href="/guides/home-battery-trading/">Home batteries and hourly prices</a></li><li><a href="/guides/find-your-connection/">Your connection type</a></li></ul></div>
+    <div><h2>About</h2><ul><li><span>Numbers checked 27 October 2026</span></li><li><span>© 2026 Wattsterdam</span></li></ul></div>
   </div>
 </footer>
 
@@ -179,12 +185,12 @@ function calc() {
     advice = 'Your current connection should handle this combination without issue.';
   } else if (ratio <= 1.0) {
     verdictClass = 'warn';
-    verdict = 'Tight — load management recommended';
+    verdict = 'Tight: load management recommended';
     advice = 'This is close to your limit. A load balancer on the EV charger (or avoiding running everything at once) should keep you safe without needing to upgrade.';
   } else {
     verdictClass = 'bad';
     verdict = 'Likely exceeds your connection';
-    advice = 'This combination probably exceeds your main fuse. Options: add a load balancer to the EV charger, choose a hybrid instead of an all-electric heat pump, or apply for a heavier connection — and check your regional waiting time before deciding.';
+    advice = 'This combination probably exceeds your main fuse. Options: add a load balancer to the EV charger, choose a hybrid instead of an all-electric heat pump, or apply for a heavier connection, and check your regional waiting time before deciding.';
   }
 
   var el = document.getElementById('result');
@@ -192,15 +198,15 @@ function calc() {
   showPartner('installer', verdictClass !== 'ok');
   el.innerHTML =
     '<div class="row-split">' +
-      '<span class="readout-label" style="margin:0;">Estimated peak load</span>' +
+      '<span class="readout-label">Estimated peak load</span>' +
       '<span class="readout readout-value">' + total.toFixed(1) + ' kW</span>' +
     '</div>' +
-    '<div class="row-split" style="margin-bottom:14px;">' +
-      '<span class="readout-label" style="margin:0;">Connection capacity</span>' +
-      '<span class="readout" style="font-size:16px;">' + capacity.toFixed(1) + ' kW</span>' +
+    '<div class="row-split last">' +
+      '<span class="readout-label">Connection capacity</span>' +
+      '<span class="readout readout-value">' + capacity.toFixed(1) + ' kW</span>' +
     '</div>' +
     '<p class="verdict-title">' + verdict + '</p>' +
-    '<p style="margin:0; color: var(--ink-soft);">' + advice + '</p>';
+    '<p class="verdict-text">' + advice + '</p>';
 }
 
 ['conn','hp','ev','balancer','induction'].forEach(function(id) {

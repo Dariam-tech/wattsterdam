@@ -1,6 +1,7 @@
 """McKinsey-style explainer charts for the battery trading guide."""
-NAVY, BLUE, LBLUE, GREY, LGREY, MGREY, RED = "#051C2C", "#2251FF", "#DCE4FF", "#7F8C99", "#E6E9EE", "#B3BCC6", "#D7263D"
-F = 'font-family="Arial,Helvetica,sans-serif"'
+# Wattsterdam palette (Dec 2026 redesign): forest, leaf, lime tint, moss, mist, line, alert
+NAVY, BLUE, LBLUE, GREY, LGREY, MGREY, RED = "#153b32", "#2b7a58", "#eef7c8", "#4a675c", "#e4ece0", "#c9d6c8", "#b3261e"
+F = 'font-family="Instrument Sans, Arial, sans-serif"'
 def T(x, y, s, size=12, w=400, c=NAVY, a="start"):
     return f'<text x="{x}" y="{y}" {F} font-size="{size}" font-weight="{w}" fill="{c}" text-anchor="{a}">{s}</text>'
 def title(lines, sub=None):

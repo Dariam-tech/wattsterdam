@@ -90,8 +90,15 @@
     var extra = salderingEffect + feeChange;
 
     setText('extra', (extra < 0 ? '' : '+') + eur(extra));
+    var arrow = document.querySelector('.big-result .label-arrow');
+    if (arrow) {
+      var dir = extra > 20 ? 'up' : extra < -20 ? 'down' : 'flat';
+      arrow.setAttribute('data-dir', dir);
+      if (dir === 'down') setText('extra', eur(-extra));
+      setText('extra-words', dir === 'down' ? 'less a year' : dir === 'up' ? 'more a year' : 'a year, about the same');
+    }
     setText('explain', 'Today ' + num(netted) + ' kWh of what you feed back is netted against what you take from the grid, worth your full rate of €'
-      + rate.toFixed(2) + ' per kWh. From 2027 it earns the feed-in payment of about €' + feedin.toFixed(2) + ' instead (+' + eur(salderingEffect) + '). '
+      + rate.toFixed(2) + ' per kWh. From 2027 it earns the feed-in payment of about €' + feedin.toFixed(2) + ' instead (+\u2060' + eur(salderingEffect) + '). '
       + (feeChange <= 0
         ? 'Feed-in costs drop from about €' + fees2026.toFixed(3) + ' to €' + fees.toFixed(3) + ' per kWh, which saves ' + eur(-feeChange) + '.'
         : 'Feed-in costs rise from about €' + fees2026.toFixed(3) + ' to €' + fees.toFixed(3) + ' per kWh, which adds ' + eur(feeChange) + '.'));

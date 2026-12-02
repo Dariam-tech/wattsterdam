@@ -23,9 +23,8 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <meta property="article:modified_time" content="2026-11-14">
@@ -33,22 +32,21 @@
 </head>
 <body>
 
-<header class="site-nav">
-  <div class="wrap">
-    <a href="/" class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Wattsterdam</a>
-    <nav><a href="/">All tools</a></nav>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
+    <nav class="site-nav" aria-label="Main"><a href="/#builder" class="m-show">Check my bill</a><a href="/tools/solar-battery/">Exact calculator</a><a href="/tools/connection-check/">Connection check</a><a href="/#guides">Guides</a></nav>
   </div>
 </header>
 
-<div class="hero">
-  <span class="eyebrow">Guide</span>
+<main>
+<div class="container page-hero">
   <h1>How to read your Dutch energy bill</h1>
   <p class="lede">About half of what you're charged for electricity has nothing to do with how much you use. Then a €629 tax credit quietly cancels most of it. Here is every line of the bill, in plain English, with a worked example for 2027.</p>
+  <p class="updated">Guide. Last updated 14 November 2026.</p>
 </div>
-
-<div class="wrap" style="max-width: 760px; padding-bottom: 60px;">
-<section class="answer" style="margin-top: 0;">
-  <p class="updated">Last updated 14 November 2026</p>
+<div class="container page-grid">
+<article class="prose">
 
   <h2>Quick answer</h2>
   <p>A Dutch energy bill has two kinds of charges. <strong>Usage charges</strong> grow with every kWh you take from the grid: the supplier's price per kWh and the energy tax. <strong>Fixed charges</strong> stay the same whatever you use: the grid operator's costs and the supplier's monthly fee. Every home connection also gets a fixed <strong>tax credit</strong> of €628.69 a year in 2027, which is subtracted from the bill.</p>
@@ -123,12 +121,21 @@
     <li><a href="https://www.keuze.nl/nieuws/netbeheerkosten-2027-per-netbeheerder" rel="noopener">Keuze.nl: Netbeheerkosten 2027 per netbeheerder</a>: 2026 electricity grid costs and the grid operators' proposed 2027 increases, including VAT.</li>
     <li><a href="https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen" rel="noopener">ACM ConsuWijzer: Salderen en terugleveren</a>: the end of saldering on 1 January 2027.</li>
   </ul>
-</section>
+</article>
+<div class="aside-col"><aside class="next-step" aria-label="Next step"><h2>Got your yearly bill?</h2><p>Use two numbers from it to see what 2027 means for you.</p><a class="btn" href="/tools/solar-battery/">Check your 2027 bill</a></aside></div>
 </div>
+</main>
 
-<footer>
-  <div class="wrap">
-    Wattsterdam is an independent project. It may earn a commission from links on this site — that never affects what we recommend.
+<footer class="site-footer on-dark">
+  <div class="container footer-grid">
+    <div>
+      <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
+      <p class="footer-tag">Dutch energy, in plain English.</p>
+      <p>Independent. Wattsterdam may earn a commission from some links; that never changes the numbers we show.</p>
+    </div>
+    <div><h2>Tools</h2><ul><li><a href="/#builder">House builder</a></li><li><a href="/tools/solar-battery/">Exact 2027 calculator</a></li><li><a href="/tools/connection-check/">Connection check</a></li></ul></div>
+    <div><h2>Guides</h2><ul><li><a href="/guides/read-your-energy-bill/">Your energy bill</a></li><li><a href="/guides/terugleverkosten/">Fees for power you send back</a></li><li><a href="/guides/home-battery-trading/">Home batteries and hourly prices</a></li><li><a href="/guides/find-your-connection/">Your connection type</a></li></ul></div>
+    <div><h2>About</h2><ul><li><span>Numbers checked 14 November 2026</span></li><li><span>© 2026 Wattsterdam</span></li></ul></div>
   </div>
 </footer>
 
