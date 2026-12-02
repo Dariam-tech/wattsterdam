@@ -102,7 +102,7 @@
     </sc-if>
     <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
       <div class="billbar billbar-d on-dark" aria-live="polite">
-        <span class="bb-text"><span class="bb-key">Your 2027 bill</span><span class="bb-val">{{ todayText }} now, {{ planText }} with changes</span></span>
+        <span class="bb-text"><span class="bb-key">Your 2027 bill now {{ todayText }}</span><span class="bb-val">{{ planText }} with changes</span></span>
         <span class="label-arrow small" data-dir="{{ deltaDir }}">{{ deltaChipText }}</span>
       </div>
     </sc-if>
@@ -115,7 +115,7 @@
     </nav>
     <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
       <div class="billbar billbar-m on-dark">
-        <span class="bb-text"><span class="bb-key">Your 2027 bill</span><span class="bb-val">{{ todayText }} now, {{ planText }} with changes</span></span>
+        <span class="bb-text"><span class="bb-key">Your 2027 bill now {{ todayText }}</span><span class="bb-val">{{ planText }} with changes</span></span>
         <span class="label-arrow small" data-dir="{{ deltaDir }}">{{ deltaChipText }}</span>
       </div>
     </sc-if>
@@ -477,7 +477,7 @@ function fit() {
   var st = document.querySelector('#builder .stage'), sc = document.querySelector('#builder .scene');
   if (!st || !sc) return;
   var byWidth = (st.clientWidth - 24) / 358, byHeight = window.innerWidth >= 1024 ? (window.innerHeight - 380) / 260 : 9;
-  var z = Math.max(0.5, Math.min(byWidth, byHeight, 1.9));
+  var z = Math.max(0.5, Math.min(byWidth, byHeight, window.innerWidth >= 1024 ? 1.45 : 1.9));
   sc.style.zoom = Math.abs(z - 1) < 0.01 ? '' : String(z);
   sc.style.setProperty('--inv', String(Math.min(1, 1 / z)));
 }
