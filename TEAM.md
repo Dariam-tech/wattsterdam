@@ -49,7 +49,14 @@ GitHub issues in this repo are the board.
 - QA approved: edge cases pass at 390×844 and 1280×800, numbers re-run against the baseline, no console errors.
 - Designer approved, if anything visible changed, including the purpose check and the first-visit test.
 - Figures register updated if any number changed; `llms.txt`, sitemap and prerender updated where relevant.
+- All checks in `data/regression-checks.md` pass.
+- For the house constructor and calculator numbers or model: the Business Owner has reviewed.
 - Then the Product manager merges. Merges go live automatically on Vercel.
+
+## Learning from mistakes
+
+- **Every mistake on the live site becomes a test.** When something wrong reaches the live site (a wrong number, a misleading claim, a broken page), QA adds a check to `data/regression-checks.md` that would have caught it, and runs all checks on every PR from then on.
+- **Business Owner review only for the core.** Changes to the house constructor and to calculator numbers or the model need the Business Owner's review before merge. Guide text and other pages are merged on agent approvals alone. Per area, review is handed to the agents only after they have caught every problem of that kind for a while; the Product manager proposes the handover and the Business Owner agrees.
 
 ## Daily run
 

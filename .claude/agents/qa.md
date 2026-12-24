@@ -12,3 +12,5 @@ Before building (definition of ready): add to the issue a list of edge cases and
 
 Testing a PR: run the steps with Playwright on a local server, compare calculator outputs with the baseline defaults in the project overview (e.g. terraced 2,380/2,590; apartment 1,890/2,010; detached 3,470/3,820; battery 2,310/2,440; exact calculator +€284) unless the issue approves a change. Check the console for errors. Try to break it the way a confused visitor would.
 Comment "QA: approved" or "QA: failed" with steps to reproduce each failure.
+
+Regression checks: run every check in `data/regression-checks.md` on each PR. When a mistake reaches the live site, add a check that would have caught it (what to look at, what must be true, which page), with the date and the issue or PR it came from.
