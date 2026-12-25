@@ -136,14 +136,16 @@
     var surplusEffect = surplus * (feedin2026 - feedin);
     var feeChange = exp * (fees - fees2026);
     var extra = salderingEffect + surplusEffect + feeChange;
+    // Single source for every figure shown: the rounded parts, and their sum as the total.
     var shown = roundParts([salderingEffect, surplusEffect, feeChange]);
+    var total = shown[0] + shown[1] + shown[2];
 
-    setText('extra', (extra < 0 ? '' : '+') + eur(extra));
+    setText('extra', (total < 0 ? '' : '+') + eur(total));
     var chip = document.getElementById('extra-chip');
     if (chip) {
-      var dir = extra > 20 ? 'up' : extra < -20 ? 'down' : 'flat';
+      var dir = total > 20 ? 'up' : total < -20 ? 'down' : 'flat';
       chip.className = 'chip ' + dir;
-      if (dir === 'down') setText('extra', eur(-extra));
+      if (dir === 'down') setText('extra', eur(-total));
       setText('extra-words', dir === 'down' ? 'less a year' : dir === 'up' ? 'more a year' : 'a year, about the same');
     }
     var surplusText = '';
@@ -167,7 +169,7 @@
       var b = simulateBattery(imp, exp, capacity);
       var value = b.delivered * rate - b.charged * (feedin - fees);
       var withBattery = extra - value;
-      setText('no-battery', (extra < 0 ? '' : '+') + eur(extra) + '/yr');
+      setText('no-battery', (total < 0 ? '' : '+') + eur(total) + '/yr');
       setText('battery-label', capacity > 0 ? 'With a ' + capacity + ' kWh battery' : 'No battery selected');
       setText('with-battery', (withBattery < 0 ? '' : '+') + eur(withBattery) + '/yr');
       if ($('bar-battery')) $('bar-battery').style.width = (extra > 0 ? Math.max(Math.min(Math.round(withBattery / extra * 100), 100), 0) : 0) + '%';
