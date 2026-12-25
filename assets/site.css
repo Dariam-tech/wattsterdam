@@ -365,7 +365,7 @@ figure.pic figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-heig
 .hint{margin:8px 0 0;font-size:14px;color:var(--muted)}
 .field-link{margin:0 0 8px;font-size:14px}
 input[type=number],input[type=text],select{width:100%;height:52px;padding:0 14px;border:1.5px solid var(--edge);border-radius:var(--r-s);background:var(--white);color:var(--ink);font-size:16px}
-input[type=number]{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=number],input[inputmode=decimal],input[inputmode=numeric]{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
 input.short{width:160px}
 .panel select,.prose select{appearance:none;-webkit-appearance:none;padding-right:44px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230b2a22' stroke-width='2'/%3E%3C/svg%3E") right 16px center no-repeat}
 input:focus-visible,select:focus-visible{outline:none;box-shadow:0 0 0 1px var(--forest),0 0 0 4px var(--lime)}

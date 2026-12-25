@@ -27,8 +27,8 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<meta property="article:modified_time" content="2026-10-28">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much more will I pay when saldering ends in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Only the part that is netted today is affected: the smaller of what you take from the grid and what you feed back. A home that takes 2,200 kWh and feeds back 2,700 kWh pays about €284 more per year from 1 January 2027 at the legal minimum feed-in payment, or about €226 at 9 cents per kWh. That includes lower feed-in costs: about €0.055 per kWh in 2027 instead of about €0.11 in 2026."}}, {"@type": "Question", "name": "What is the minimum feed-in payment from 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Until 2030 suppliers must pay at least 50% of the price you pay for electricity without energy tax and VAT (ACM). At an average all-in rate of €0.26 per kWh that is about €0.06 per kWh."}}, {"@type": "Question", "name": "Does a home battery pay off after saldering ends?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. A 10 kWh battery costs about €3,300 to €7,000 installed, and Milieu Centraal concludes a home battery will most likely not pay for itself through savings on the electricity bill."}}]}</script>
+<meta property="article:modified_time" content="2026-12-25">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much more will I pay when saldering ends in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Only the part that is netted today is affected: the smaller of what you take from the grid and what you feed back. A home that takes 2,200 kWh and feeds back 2,700 kWh pays about €302 more per year from 1 January 2027 at the legal minimum feed-in payment, or about €231 at 9 cents per kWh. That includes the 500 kWh it feeds back beyond what it takes, which earns about €0.10 per kWh in 2026, and lower feed-in costs: about €0.055 per kWh in 2027 instead of about €0.11 in 2026."}}, {"@type": "Question", "name": "What is the minimum feed-in payment from 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Until 2030 suppliers must pay at least 50% of the price you pay for electricity without energy tax and VAT (ACM). At an average all-in rate of €0.26 per kWh that is about €0.06 per kWh."}}, {"@type": "Question", "name": "Does a home battery pay off after saldering ends?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. A 10 kWh battery costs about €3,300 to €7,000 installed, and Milieu Centraal concludes a home battery will most likely not pay for itself through savings on the electricity bill."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wattsterdam", "item": "https://www.wattsterdam.nl/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.wattsterdam.nl/#builder"}, {"@type": "ListItem", "position": 3, "name": "How much more will you pay in 2027?", "item": "https://www.wattsterdam.nl/tools/solar-battery/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "How much more will you pay in 2027?", "url": "https://www.wattsterdam.nl/tools/solar-battery/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
@@ -47,7 +47,7 @@
 <div class="container page-hero">
   <h1>How much more will you pay in 2027?</h1>
   <p class="lede">Your exact 2027 increase, from two numbers on your yearly bill.</p>
-  <p class="updated">Calculator. Last updated 14 November 2026.</p>
+  <p class="updated">Calculator. Last updated 25 December 2026.</p>
 </div>
 </div>
 <div class="page-body">
@@ -57,7 +57,7 @@
     <div class="field">
       <label for="bill-import">Taken from the grid per year (levering)</label>
       <div class="input-row">
-        <input class="short" type="number" id="bill-import" inputmode="numeric" min="0" step="100" value="2200">
+        <input class="short" type="text" id="bill-import" inputmode="numeric" autocomplete="off" value="2200">
         <span>kWh</span>
       </div>
       <p class="hint">Add up normaal and dal.</p>
@@ -65,7 +65,7 @@
     <div class="field">
       <label for="bill-export">Fed back to the grid per year (teruglevering)</label>
       <div class="input-row">
-        <input class="short" type="number" id="bill-export" inputmode="numeric" min="0" step="100" value="2700">
+        <input class="short" type="text" id="bill-export" inputmode="numeric" autocomplete="off" value="2700">
         <span>kWh</span>
       </div>
       <p class="hint">Add up normaal and dal, or meter readings 2.8.1 and 2.8.2.</p>
@@ -88,22 +88,27 @@
       <summary>Use my own rates</summary>
       <div class="field">
         <label for="rate">Your electricity rate in 2027 (all-in, incl. energy tax and VAT), €/kWh</label>
-        <input type="number" id="rate" inputmode="decimal" min="0" step="0.01" value="0.26">
+        <input type="text" id="rate" inputmode="decimal" autocomplete="off" value="0.26">
         <p class="hint">Default: the CBS average variable supply price (September 2026) plus the 2027 energy tax.</p>
       </div>
       <div class="field">
-        <label for="feedin">Feed-in payment (terugleververgoeding), €/kWh</label>
-        <input type="number" id="feedin" inputmode="decimal" min="0" step="0.005">
+        <label for="feedin">Feed-in payment from 2027 (terugleververgoeding), €/kWh</label>
+        <input type="text" id="feedin" inputmode="decimal" autocomplete="off">
         <p class="hint">Filled in with the legal minimum for your rate: 50% of the supply price without energy tax and VAT (ACM), now <strong id="feedin-min">€0.061</strong>. Your supplier may pay more; check its "Modelcontract" page.</p>
       </div>
       <div class="field">
+        <label for="feedin-2026">Feed-in payment for your 2026 surplus (terugleververgoeding), €/kWh</label>
+        <input type="text" id="feedin-2026" inputmode="decimal" autocomplete="off" value="0.10">
+        <p class="hint">Default: €0.10, typical for 2026 fixed contracts (€0.089 to €0.141, paid without VAT). Your surplus is what you sent back beyond what you took from the grid over the whole year; only that part gets this payment. Find the rate on your 2026 contract or annual bill.</p>
+      </div>
+      <div class="field">
         <label for="tlk-2026">Feed-in costs (terugleverkosten) today, in 2026, €/kWh</label>
-        <input type="number" id="tlk-2026" inputmode="decimal" min="0" step="0.005" value="0.11">
+        <input type="text" id="tlk-2026" inputmode="decimal" autocomplete="off" value="0.11">
         <p class="hint">Default: €0.11, the low end of what 2026 contracts charge per kWh fed back (€0.11 to €0.18). Set it to 0 if your contract has no feed-in costs.</p>
       </div>
       <div class="field">
         <label for="tlk">Feed-in costs (terugleverkosten) in 2027, €/kWh</label>
-        <input type="number" id="tlk" inputmode="decimal" min="0" step="0.005" value="0.055">
+        <input type="text" id="tlk" inputmode="decimal" autocomplete="off" value="0.055">
         <p class="hint">Default: €0.055, typical for 2027 fixed and variable contracts (mostly €0.045 to €0.07). Most dynamic contracts charge none. Check your supplier's "Modelcontract" page.</p>
       </div>
     </details>
@@ -111,7 +116,7 @@
   <div class="calc-result panel dark-card on-dark">
     <div class="big-result" aria-live="polite">
       <span class="label">You'll pay about</span>
-      <div class="result-num"><span class="la-num" id="extra">+€284</span><span class="chip up" id="extra-chip"><span id="extra-words">more a year</span>&nbsp;from 2027</span></div>
+      <div class="result-num"><span class="la-num" id="extra">+€302</span><span class="chip up" id="extra-chip"><span id="extra-words">more a year</span>&nbsp;from 2027</span></div>
       <p class="hint">Not your full bill: only the increase caused by the 2027 change, and how much of it a battery would offset.</p>
       <p id="explain">from 2027, because what you feed back is no longer netted against what you take from the grid.</p>
     </div>
@@ -148,9 +153,10 @@
 <div class="container">
 <section class="prose section" id="answer">
   <h2>Quick answer</h2>
-  <p>A home that takes 2,200 kWh from the grid and feeds back 2,700 kWh a year will pay <strong>about €284 more per year</strong> once saldering ends on 1 January 2027, if its supplier pays the legal minimum for what it feeds back. If the supplier pays 9 cents per kWh, a typical 2027 offer, the increase is about €226.</p>
+  <p>A home that takes 2,200 kWh from the grid and feeds back 2,700 kWh a year will pay <strong>about €302 more per year</strong> once saldering ends on 1 January 2027, if its supplier pays the legal minimum for what it feeds back. If the supplier pays 9 cents per kWh, a typical 2027 offer, the increase is about €231.</p>
   <p>The reason: until the end of 2026, the electricity you feed back is netted against what you take from the grid, up to the amount you take. Each netted kWh is worth your full rate of about €0.26, including energy tax and VAT. From 2027 every kWh you feed back only earns the feed-in payment, which by law is at least half the supply price excluding tax: about €0.06 per kWh at today's average prices. That costs this home about €432 a year.</p>
-  <p>Part of that is offset because <strong>feed-in costs drop in 2027</strong>: from roughly €0.11 to €0.18 per kWh fed back in 2026 to about €0.045 to €0.07 for most 2027 contracts. At €0.11 today and €0.055 in 2027, this home saves about €149 on feed-in costs.</p>
+  <p>The 500 kWh this home feeds back beyond what it takes (its surplus) is never netted. In 2026 the supplier pays its own rate for it, which only has to be reasonable (ACM): typically about €0.10 per kWh on fixed contracts (€0.089 to €0.141, paid without VAT). From 2027 it earns the feed-in payment of about €0.06 instead, which costs this home about €18 more.</p>
+  <p>Part of that is offset because <strong>feed-in costs drop in 2027</strong>: from roughly €0.11 to €0.18 per kWh fed back in 2026 to about €0.045 to €0.07 for most 2027 contracts. At €0.11 today and €0.055 in 2027, this home saves about €148 on feed-in costs. Together: €432 + €18 − €148 = about €302 a year.</p>
 
   <h2>Extra cost from 2027 for common homes</h2>
   <div class="table-scroll">
@@ -158,13 +164,13 @@
     <thead><tr><th>From the grid / fed back</th><th class="n">Legal minimum feed-in</th><th class="n">Feed-in 9 ct</th></tr></thead>
     <tbody>
       <tr><td>3,000 / 1,500 kWh</td><td class="n">+€212</td><td class="n">+€173</td></tr>
-      <tr><td>2,200 / 2,700 kWh</td><td class="n">+€284</td><td class="n">+€226</td></tr>
-      <tr><td>1,500 / 3,500 kWh</td><td class="n">+€102</td><td class="n">+€63</td></tr>
-      <tr><td>3,500 / 5,000 kWh</td><td class="n">+€413</td><td class="n">+€320</td></tr>
+      <tr><td>2,200 / 2,700 kWh</td><td class="n">+€302</td><td class="n">+€231</td></tr>
+      <tr><td>1,500 / 3,500 kWh</td><td class="n">+€175</td><td class="n">+€83</td></tr>
+      <tr><td>3,500 / 5,000 kWh</td><td class="n">+€468</td><td class="n">+€335</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="fine-print">Per year, at €0.26/kWh all-in, with feed-in costs of €0.11 per kWh in 2026 and €0.055 in 2027. Use the calculator above for your own numbers.</p>
+  <p class="fine-print">Per year, at €0.26/kWh all-in, with feed-in costs of €0.11 per kWh in 2026 and €0.055 in 2027, and €0.10 per kWh in 2026 for what you feed back beyond what you take. Use the calculator above for your own numbers.</p>
 
   <h2>Does a home battery pay off after 2027?</h2>
   <p>Usually not. A 10 kWh battery costs about <strong>€3,300 to €7,000 installed</strong> (Trustoo, October 2026). Milieu Centraal also concludes that a home battery will most likely not pay for itself through savings on your electricity bill. A battery is worth more if your supplier charges high feed-in costs, if you use a lot of power in the evening, or if you let it trade on hourly prices with a dynamic contract.</p>
@@ -179,6 +185,7 @@
   <h2>The rules from 2027</h2>
   <ul>
     <li>Saldering (net metering) ends on <strong>1 January 2027</strong>. Your supplier splits your usage and feed-in into the period up to 31 December 2026 and the period after.</li>
+    <li>Until 31 December 2026, what you feed back beyond what you take over the year (your surplus) gets a payment the supplier sets, which only has to be reasonable. Published rates on 2026 fixed contracts are <strong>€0.089 to €0.141 per kWh</strong>, typically about €0.10, paid without VAT.</li>
     <li>Until 2030, suppliers must pay at least <strong>50% of the price you pay for electricity without energy tax and VAT</strong> for what you feed back.</li>
     <li>You pay energy tax and VAT on <strong>all</strong> electricity you take from the grid. Solar power you use directly is not taxed.</li>
     <li>Suppliers may charge <strong>feed-in costs (terugleverkosten)</strong>, from 2027 only to customers with solar panels and shown per kWh fed back on the invoice. They can be higher than the feed-in payment. See <a href="/guides/terugleverkosten/">terugleverkosten explained</a>.</li>
@@ -187,8 +194,9 @@
 
   <h2>How this calculator works</h2>
   <p><strong>The saldering effect</strong> is the amount that is netted today, the smaller of what you take from the grid and what you feed back, times the difference between your all-in rate and the feed-in payment.</p>
+  <p><strong>The surplus payment change</strong> is what you feed back beyond what you take, times the difference between your 2026 payment for that surplus and the 2027 feed-in payment. It is zero if you take more from the grid than you feed back.</p>
   <p><strong>The feed-in cost change</strong> is everything you feed back times the difference between 2027 and 2026 feed-in costs per kWh. Suppliers charge them on everything you feed back in both years, but most charge much less in 2027, so this part is usually a saving. If your contract has no feed-in costs today, set the 2026 field to 0.</p>
-  <p><strong>Extra cost</strong> = min(levering, teruglevering) × (rate − feed-in payment) + teruglevering × (feed-in costs 2027 − feed-in costs 2026).</p>
+  <p><strong>Extra cost</strong> = min(levering, teruglevering) × (rate − feed-in payment 2027) + max(teruglevering − levering, 0) × (feed-in payment 2026 − feed-in payment 2027) + teruglevering × (feed-in costs 2027 − feed-in costs 2026).</p>
   <p>It only uses what your yearly bill shows: "levering" and "teruglevering", both measured at your meter. It makes no assumptions about how much solar power you produce or use directly behind the meter.</p>
   <p>It does not include battery trading on dynamic prices.</p>
 
@@ -196,7 +204,8 @@
 
   <h2>Sources</h2>
   <ul class="sources">
-    <li><a href="https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen" rel="noopener">ACM ConsuWijzer: Salderen en terugleveren</a>: end of saldering, minimum feed-in payment, energy tax on all imported power, feed-in costs.</li>
+    <li><a href="https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen" rel="noopener">ACM ConsuWijzer: Salderen en terugleveren</a>: end of saldering, a reasonable payment for the surplus until 2027, minimum feed-in payment, energy tax on all imported power, feed-in costs.</li>
+    <li>Suppliers' published 2026 tariff sheets (Modelcontract pages), checked 24 and 25 December 2026: payment for the 2026 surplus on fixed contracts, €0.089 to €0.141 per kWh, paid without VAT.</li>
     <li><a href="https://www.acm.nl/system/files/documents/besluit-vaststelling-modelcontracten.pdf" rel="noopener">ACM: Besluit vaststelling modelcontracten (12 December 2025)</a>: feed-in costs per kWh and publication on the supplier's Modelcontract page.</li>
     <li><a href="https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/Fiscale-sleuteltabel-2027-incl-correctie-tarieven-energiebelasting-zelfstandigenaftrek.pdf" rel="noopener">Rijksfinanciën: Fiscale sleuteltabel Belastingplan 2027</a>: energy tax on electricity in 2027.</li>
     <li><a href="https://data.overheid.nl/dataset/41213-gemiddelde-energietarieven-voor-consumenten" rel="noopener">CBS 85592NED: Gemiddelde energietarieven voor consumenten</a>: average variable supply price, September 2026.</li>
@@ -220,7 +229,7 @@
     </div>
     <div><h2>Tools</h2><ul><li><a href="/#builder">House builder</a></li><li><a href="/tools/solar-battery/">Exact 2027 calculator</a></li><li><a href="/tools/connection-check/">Connection check</a></li></ul></div>
     <div><h2>Guides</h2><ul><li><a href="/guides/read-your-energy-bill/">Your energy bill</a></li><li><a href="/guides/energy-contracts/">Which energy contract</a></li><li><a href="/guides/terugleverkosten/">Fees for power you send back</a></li><li><a href="/guides/home-battery-trading/">Home batteries and hourly prices</a></li><li><a href="/guides/find-your-connection/">Your connection type</a></li></ul></div>
-    <div><h2>About</h2><ul><li><span>Numbers checked 14 November 2026</span></li><li><span>© 2026 Wattsterdam</span></li></ul></div>
+    <div><h2>About</h2><ul><li><span>Numbers checked 25 December 2026</span></li><li><span>© 2026 Wattsterdam</span></li></ul></div>
   </div>
 </footer>
 
