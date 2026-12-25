@@ -19,7 +19,7 @@ Status: OK, STALE (past recheck date), MISSING.
 
 | Figure | Value | Used in | Source | Checked | Recheck | Status |
 |---|---|---|---|---|---|---|
-| Grid costs electricity 2027, standard ≤3x25A, incl. VAT | Enexis ≈ €550, Stedin ≈ €557, Liander ≈ €582 (proposed) | bill guide | grid operator proposals | 2026-11-14 | now: ACM set final tariffs 27 Nov 2026 | STALE |
+| Grid costs electricity 2027, standard ≤3x25A, incl. VAT | Enexis €550.16, Stedin €556.86, Liander €582.45 per year (final; same as the proposals) | bill guide | operators' 2027 tariff sheets: Liander "Jaarlijkse netwerkkosten stroom 2027" v2027.1.0; Stedin "Elektriciteit tarieven 2027 kleinverbruik"; Enexis "Maandelijkse netwerkkosten elektriciteit" (2027); ACM tariff decisions 13 Nov 2026 (published 27 Nov) | 2026-12-25 | 2027-11 (2028 tariffs) | OK |
 | Average grid cost increase 2027 | +€89/yr electricity, +€52/yr gas | llms.txt | ACM | 2026-12-07 | 2027-11 | OK |
 | Supplier fixed fee electricity | €5–€11/month | bill guide | 2026 offers via comparison sites | 2026-11-14 | 2027-02 | OK |
 | Terugleverkosten 2026 | €0.11–€0.18/kWh | terugleverkosten guide, exact calculator default €0.11 | Energievergelijk | 2026-11-14 | — | OK |
@@ -47,4 +47,3 @@ terraced default 2,380 / 2,590; apartment 1,890 / 2,010; detached 3,470 / 3,820;
 ## Missing
 
 - `assets/profile-e1b-ami.json` (public MFFBAS E1B AMI profile) — needed to switch on the detailed battery simulation.
-- Final 2027 grid tariffs per grid operator (Enexis, Stedin, Liander) — needed for the bill guide.
