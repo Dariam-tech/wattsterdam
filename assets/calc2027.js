@@ -7,6 +7,9 @@
  * RULES (ACM ConsuWijzer, "Salderen en terugleveren")
  *  - Until 31 Dec 2026, export is netted against import over the year:
  *    netted = min(import, export), each netted kWh worth the full all-in rate.
+ *  - Until 31 Dec 2026 the surplus, surplus = max(export - import, 0), earns a
+ *    payment the supplier sets; it only has to be "reasonable" (ACM). The 2027
+ *    50% minimum does not apply to it.
  *  - From 1 Jan 2027 netting stops: every exported kWh earns the feed-in
  *    payment, every imported kWh is paid in full.
  *  - Until 2030 the feed-in payment is at least 50% of the supply price
@@ -14,10 +17,16 @@
  *  - Suppliers may charge feed-in costs (terugleverkosten) per exported kWh.
  *    From 2027 only to customers with solar panels, shown per kWh fed back.
  *
- * Extra cost from 2027 = min(import, export) x (rate - feed-in payment)
+ * Extra cost from 2027 = min(import, export) x (rate - feed-in payment 2027)
+ *                      + surplus x (feed-in payment 2026 - feed-in payment 2027)
  *                      + export x (feed-in costs 2027 - feed-in costs 2026).
  * Feed-in costs are charged on all export in both years, but they drop sharply
  * in 2027, so the second term is usually a saving.
+ *
+ * DEFAULT FEED-IN PAYMENT 2026 (for the surplus, per kWh): 0.10. Published 2026
+ * surplus payments on fixed contracts range from 0.089 to 0.141, typical 0.10,
+ * paid without VAT (suppliers' 2026 tariff sheets; Research & Data, Dec 2026).
+ * ACM publishes no average.
  *
  * DEFAULT FEED-IN COSTS (incl. VAT, per kWh fed back):
  *  - 2026: 0.11, the low end of 2026 per-kWh averages by contract
@@ -39,6 +48,8 @@
   // Typical feed-in costs (terugleverkosten), incl. VAT, per kWh fed back. See header.
   var TLK_2026 = 0.11;
   var TLK_2027 = 0.055;
+  // Typical 2026 payment for the yearly surplus, paid without VAT. See header.
+  var PAY_2026 = 0.10;
 
   var profile = null;
 
@@ -68,6 +79,17 @@
     var v = parseFloat(String(el.value).replace(',', '.'));
     return isNaN(v) ? fallback : v;
   }
+  // Rounds parts so the rounded parts add up to the rounded total (largest remainder).
+  function roundParts(parts) {
+    var total = 0, rounded = [], sum = 0;
+    for (var i = 0; i < parts.length; i++) { total += parts[i]; rounded[i] = Math.floor(parts[i]); sum += rounded[i]; }
+    var need = Math.round(total) - sum;
+    var order = parts.map(function (v, i) { return i; }).sort(function (a, b) {
+      return (parts[b] - Math.floor(parts[b])) - (parts[a] - Math.floor(parts[a]));
+    });
+    for (var k = 0; k < need && k < order.length; k++) rounded[order[k]] += 1;
+    return rounded;
+  }
   function setText(id, text) { if ($(id)) $(id).textContent = text; }
 
   var feedinEdited = false;
@@ -79,15 +101,19 @@
     var feedin = feedinEdited ? readNumber('feedin', minFeedIn) : minFeedIn;
     var fees = readNumber('tlk', TLK_2027);
     var fees2026 = readNumber('tlk-2026', TLK_2026);
+    var feedin2026 = Math.max(readNumber('feedin-2026', PAY_2026), 0);
     var capacity = readNumber('battery', 10);
     setText('feedin-min', '€' + minFeedIn.toFixed(3));
 
     var imp = Math.max(readNumber('bill-import', 2200), 0);
     var exp = Math.max(readNumber('bill-export', 2700), 0);
     var netted = Math.min(imp, exp);
+    var surplus = Math.max(exp - imp, 0);
     var salderingEffect = netted * Math.max(rate - feedin, 0);
+    var surplusEffect = surplus * (feedin2026 - feedin);
     var feeChange = exp * (fees - fees2026);
-    var extra = salderingEffect + feeChange;
+    var extra = salderingEffect + surplusEffect + feeChange;
+    var shown = roundParts([salderingEffect, surplusEffect, feeChange]);
 
     setText('extra', (extra < 0 ? '' : '+') + eur(extra));
     var chip = document.getElementById('extra-chip');
@@ -97,11 +123,18 @@
       if (dir === 'down') setText('extra', eur(-extra));
       setText('extra-words', dir === 'down' ? 'less a year' : dir === 'up' ? 'more a year' : 'a year, about the same');
     }
+    var surplusText = '';
+    if (surplus > 0) {
+      surplusText = 'The ' + num(surplus) + ' kWh you feed back beyond that earned about €' + feedin2026.toFixed(3) + ' per kWh in 2026 and earns €'
+        + feedin.toFixed(3) + ' from 2027, which '
+        + (shown[1] >= 0 ? 'adds ' + eur(shown[1]) : 'saves ' + eur(-shown[1])) + '. ';
+    }
     setText('explain', 'Today ' + num(netted) + ' kWh of what you feed back is netted against what you take from the grid, worth your full rate of €'
-      + rate.toFixed(2) + ' per kWh. From 2027 it earns the feed-in payment of about €' + feedin.toFixed(2) + ' instead (+\u2060' + eur(salderingEffect) + '). '
-      + (feeChange <= 0
-        ? 'Feed-in costs drop from about €' + fees2026.toFixed(3) + ' to €' + fees.toFixed(3) + ' per kWh, which saves ' + eur(-feeChange) + '.'
-        : 'Feed-in costs rise from about €' + fees2026.toFixed(3) + ' to €' + fees.toFixed(3) + ' per kWh, which adds ' + eur(feeChange) + '.'));
+      + rate.toFixed(2) + ' per kWh. From 2027 it earns the feed-in payment of about €' + feedin.toFixed(3) + ' instead (+\u2060' + eur(shown[0]) + '). '
+      + surplusText
+      + (shown[2] <= 0
+        ? 'Feed-in costs drop from about €' + fees2026.toFixed(3) + ' to €' + fees.toFixed(3) + ' per kWh, which saves ' + eur(-shown[2]) + '.'
+        : 'Feed-in costs rise from about €' + fees2026.toFixed(3) + ' to €' + fees.toFixed(3) + ' per kWh, which adds ' + eur(shown[2]) + '.'));
     setText('export-earn', eur(exp * (feedin - fees)) + ' a year');
     setText('export-earn-note', num(exp) + ' kWh × (€' + feedin.toFixed(3) + ' feed-in payment − €' + fees.toFixed(3) + ' feed-in costs)');
 
@@ -137,7 +170,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     if (!$('extra')) return;
-    ['bill-import', 'bill-export', 'battery', 'rate', 'feedin', 'tlk', 'tlk-2026'].forEach(function (id) {
+    ['bill-import', 'bill-export', 'battery', 'rate', 'feedin', 'feedin-2026', 'tlk', 'tlk-2026'].forEach(function (id) {
       var el = $(id);
       if (!el) return;
       el.addEventListener('input', function () { if (id === 'feedin') feedinEdited = el.value !== ''; update(); });

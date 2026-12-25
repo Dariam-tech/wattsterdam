@@ -11,6 +11,7 @@ Status: OK, STALE (past recheck date), MISSING.
 | Energy tax electricity 2027 | €0.0880/kWh excl. VAT = €0.1065 incl. | bill guide, battery guide, contracts guide, exact calculator | Fiscale sleuteltabel Belastingplan 2027 (corrected) | 2026-12-07 | 2027-09 (Prinsjesdag) | OK |
 | Energy tax electricity 2026 | €0.111/kWh incl. VAT | bill guide | Belastingdienst tarieven 2026 | 2026-11-14 | — | OK |
 | Tax credit (vermindering energiebelasting) 2027 | €519.58 excl. VAT = €628.69 incl. | bill guide | Rijksoverheid | 2026-11-14 | 2027-09 | OK |
+| Feed-in payment 2026 (surplus) | €0.10/kWh, paid without VAT; published range on 2026 fixed contracts €0.089–€0.141; ACM publishes no average; until 31 Dec 2026 the payment only has to be "reasonable" | house builder (PAY26), exact calculator default (feedin-2026) | suppliers' published 2026 tariff sheets (Modelcontract), ACM ConsuWijzer; Research & Data, #42 | 2026-12-25 | — (2026 closed) | OK |
 | Feed-in payment minimum from 2027 | ≥ 50% of supply price excl. energy tax and VAT, until 1 Jan 2030 | exact calculator, terugleverkosten guide | ACM ConsuWijzer | 2026-11-14 | 2027-06 | OK |
 | Double energy tax fix for home batteries | From 1 Jan 2027 suppliers may leave out energy tax on power only stored and sent back; voluntary; smart meter data; EVs not covered | battery guide, llms.txt | Rijksoverheid news 7 Dec 2026 | 2026-12-07 | 2027-02 (which suppliers apply it) | OK |
 | Time-dependent grid tariffs | Planned from 2029, decision early 2027 | battery guide | ACM | 2026-11-25 | 2027-03 | OK |
@@ -42,7 +43,7 @@ Status: OK, STALE (past recheck date), MISSING.
 
 ## Baselines QA checks against
 
-terraced default 2,380 / 2,590; apartment 1,890 / 2,010; detached 3,470 / 3,820; battery 2,310 / 2,440; exact calculator example (2,200 / 2,700 kWh) +€284.
+Since #44 (2026 surplus paid €0.10/kWh, 25 Dec 2026): terraced default 2,360 / 2,590 (+€230); apartment (button, 8 panels) 1,860 / 2,010 (+€150); detached (button, 10 panels) 3,470 / 3,820 (+€350); terraced + battery 2,290 / 2,440 (+€150); exact calculator example (2,200 / 2,700 kWh) +€302; 3,000 / 2,700 kWh +€382.
 
 ## Missing
 
