@@ -200,7 +200,7 @@ class Component extends DCLogic {
     var BASE = { apartment: 2000, terraced: 2800, detached: 3600 };
     var GAS = { apartment: 900, terraced: 1200, detached: 1900 };
     var HW = { apartment: 180, terraced: 230, detached: 280 };
-    var RATE = 0.26, PAY = 0.5 * (0.26 / 1.21 - 0.088), FEE26 = 0.11, FEE27 = 0.055, FIXED_E = 49, GAS_PRICE = 1.45, GAS_FIXED = 370;
+    var RATE = 0.30, PAY = 0.5 * (RATE / 1.21 - 0.088), PAY26 = 0.10, FEE26 = 0.11, FEE27 = 0.055, FIXED_E = 49, GAS_PRICE = 1.45, GAS_FIXED = 370;
     var gas = GAS[type], hp = 0, eb = 0, hw = HW[type];
     if (o.heat === 'hybrid') { hp = (gas - hw) * 0.5 * 2.5; gas = hw + (gas - hw) * 0.5; }
     if (o.heat === 'electric') { hp = gas * 2.9; gas = 0; }
@@ -215,7 +215,7 @@ class Component extends DCLogic {
     var batt = o.battery && made > 0 ? Math.min(exp * 0.9, imp, 600) : 0;
     imp -= batt; exp -= batt / 0.9;
     var gasCost = gas > 0.5 ? gas * GAS_PRICE + GAS_FIXED : 0;
-    var e26 = FIXED_E + Math.max(imp - exp, 0) * RATE - Math.max(exp - imp, 0) * PAY + exp * FEE26;
+    var e26 = FIXED_E + Math.max(imp - exp, 0) * RATE - Math.max(exp - imp, 0) * PAY26 + exp * FEE26;
     var e27 = FIXED_E + imp * RATE - exp * PAY + exp * FEE27 - (o.curtail && o.solar ? exp * 0.08 * 0.05 : 0);
     return { b26: e26 + gasCost, b27: e27 + gasCost };
   }
