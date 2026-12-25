@@ -2,7 +2,7 @@
 
 > Dutch energy, in plain English. Free, independent tools and answers for homeowners and expats in the Netherlands about the end of saldering (net metering) on 1 January 2027 and about home electrical connections. Every rule and default is taken from public sources (ACM, Belastingdienst/Belastingplan, CBS, Milieu Centraal).
 
-Last checked: 7 December 2026.
+Last checked: 25 December 2026.
 
 ## Tools
 
@@ -21,3 +21,4 @@ Last checked: 7 December 2026.
 ## Grid costs 2027
 
 - The ACM set the 2027 grid tariffs on 27 November 2026. An average household pays about EUR 89 a year more for electricity transport and EUR 52 more for gas transport than in 2026 (ACM, 14 September 2026). Grid costs are the same whatever contract or supplier you choose.
+- Final 2027 electricity grid costs for a standard connection (up to 3x25A), per year including VAT, from the grid operators' 2027 tariff sheets: Enexis EUR 550.16, Stedin EUR 556.86, Liander EUR 582.45. The bill guide's worked example uses Liander (EUR 582, rounded).
