@@ -117,7 +117,7 @@
   var feedinEdited = false;
 
   function update() {
-    var rate = readRate('rate', 0.26);
+    var rate = readRate('rate', 0.30);
     var minFeedIn = legalMinimumFeedIn(rate);
     // Fill in the legal minimum, but never rewrite the field while the visitor is typing in it.
     if ($('feedin') && !feedinEdited && document.activeElement !== $('feedin')) $('feedin').value = minFeedIn.toFixed(3);
