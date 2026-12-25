@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal energy contract check for your home — Wattsterdam</title>
+<meta name="description" content="Not sure which Dutch energy contract fits your home? Tell us about your home and get a personal answer in plain English: fixed, variable, dynamic or cheap hours.">
+<link rel="canonical" href="https://www.wattsterdam.nl/advice/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wattsterdam">
+<meta property="og:title" content="Which energy contract fits your home? Get a personal check">
+<meta property="og:description" content="Tell us about your home and get a personal answer in plain English.">
+<meta property="og:url" content="https://www.wattsterdam.nl/advice/">
+<meta property="og:image" content="https://www.wattsterdam.nl/assets/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+.check-form{display:grid;gap:22px;margin-top:8px}
+.check-form fieldset{border:0;margin:0;padding:0}
+.check-form legend{font-weight:600;margin-bottom:10px}
+.choice-grid{display:flex;flex-wrap:wrap;gap:8px}
+.choice-grid label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--edge);border-radius:var(--r-pill);background:var(--white);cursor:pointer;font-weight:500}
+.choice-grid input{accent-color:var(--forest);width:18px;height:18px;margin:0}
+.choice-grid label:has(input:checked){border-color:var(--forest);box-shadow:0 0 0 3px rgba(47,191,143,.18)}
+.check-form input[type=email],.check-form textarea{width:100%;padding:14px;border:1.5px solid var(--edge);border-radius:var(--r-s);background:var(--white);color:var(--ink);font:inherit;font-size:16px}
+.check-form input[type=email]{height:52px}
+.check-form textarea{min-height:110px;resize:vertical}
+.check-form input:focus-visible,.check-form textarea:focus-visible{outline:none;box-shadow:0 0 0 1px var(--forest),0 0 0 4px var(--lime)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-note{font-size:14px;color:var(--muted);margin:0}
+.form-msg{font-weight:600;margin:0}
+.form-msg[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<main>
+<div class="top-band aurora drift on-dark">
+<header class="site-header">
+  <div class="container header-row">
+    <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
+    <nav class="site-nav" aria-label="Main"><a href="/tools/solar-battery/">Exact calculator</a><a href="/tools/connection-check/">Connection check</a><a href="/#guides">Guides</a><a class="cta" href="/#builder">Check my bill</a></nav>
+  </div>
+</header>
+<div class="container page-hero">
+  <h1>Which energy contract fits your home?</h1>
+  <p class="lede">Tell us about your home in one minute. We'll send you a personal answer in plain English: which kind of contract fits you, what to look for in an offer, and roughly what it's worth to you in euros.</p>
+  <p class="updated">Free while we test this. Independent: we don't sell energy contracts.</p>
+</div>
+</div>
+<div class="page-body">
+<div class="container page-grid">
+<article class="prose">
+  <form class="check-form" id="check-form" novalidate>
+    <fieldset>
+      <legend>Your home</legend>
+      <div class="choice-grid">
+        <label><input type="radio" name="home" value="apartment"> Apartment</label>
+        <label><input type="radio" name="home" value="terraced"> Terraced house</label>
+        <label><input type="radio" name="home" value="detached"> Detached or semi-detached</label>
+        <label><input type="radio" name="home" value="other"> Other</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>What you have or plan to get</legend>
+      <div class="choice-grid">
+        <label><input type="checkbox" name="has" value="solar"> Solar panels</label>
+        <label><input type="checkbox" name="has" value="ev"> Electric car</label>
+        <label><input type="checkbox" name="has" value="heatpump"> Heat pump</label>
+        <label><input type="checkbox" name="has" value="battery"> Home battery</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your contract now</legend>
+      <div class="choice-grid">
+        <label><input type="radio" name="contract" value="fixed"> Fixed</label>
+        <label><input type="radio" name="contract" value="variable"> Variable</label>
+        <label><input type="radio" name="contract" value="dynamic"> Hourly prices</label>
+        <label><input type="radio" name="contract" value="cheap-hours"> Cheap hours</label>
+        <label><input type="radio" name="contract" value="unknown"> Not sure</label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="question">Anything we should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <textarea id="question" name="question" maxlength="1500" placeholder="For example: my fixed contract ends in March, I charge my car at night, I use about 4,000 units a year."></textarea>
+    </div>
+    <div class="field">
+      <label for="email">Your email, so we can send you the answer</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="checkbox-row"><input type="checkbox" id="consent" name="consent" required><label for="consent">You may use my answers and email only to reply to me. Delete them within 6 months.</label></div>
+    <div><button class="btn btn-lime" type="submit">Send my question</button></div>
+    <p class="form-msg" id="form-msg" role="status" aria-live="polite" hidden></p>
+    <p class="form-note">We never share your email or sell it. No newsletter unless you ask.</p>
+  </form>
+</article>
+<div class="aside-col"><aside class="next-step dark-card on-dark" aria-label="Before you ask"><h2>Want to read first?</h2><p>Fixed, variable, hourly prices or cheap hours: how each works and when it pays.</p><a class="btn btn-lime" href="/guides/energy-contracts/">Read the contract guide</a></aside></div>
+</div>
+</div>
+</main>
+
+<footer class="site-footer aurora on-dark">
+  <div class="container footer-grid">
+    <div>
+      <a class="wordmark" href="/" aria-label="Wattsterdam, home">wattsterdam<span class="wm-dot" aria-hidden="true"></span></a>
+      <p class="footer-tag">Dutch energy, in plain English.</p>
+      <p>Independent. Wattsterdam may earn a commission from some links; that never changes the numbers we show.</p>
+    </div>
+    <div><h2>Tools</h2><ul><li><a href="/#builder">House builder</a></li><li><a href="/tools/solar-battery/">Exact 2027 calculator</a></li><li><a href="/tools/connection-check/">Connection check</a></li><li><a href="/advice/">Personal contract check</a></li></ul></div>
+    <div><h2>Guides</h2><ul><li><a href="/guides/read-your-energy-bill/">Your energy bill</a></li><li><a href="/guides/energy-contracts/">Which energy contract</a></li><li><a href="/guides/terugleverkosten/">Fees for power you send back</a></li><li><a href="/guides/home-battery-trading/">Home batteries and hourly prices</a></li><li><a href="/guides/find-your-connection/">Your connection type</a></li></ul></div>
+    <div><h2>About</h2><ul><li><span>© 2026 Wattsterdam</span></li></ul></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('check-form'), msg = document.getElementById('form-msg');
+  function say(t) { msg.textContent = t; msg.hidden = false; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements, email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Please enter a valid email address.'); f.email.focus(); return; }
+    if (!f.consent.checked) { say('Please tick the box so we may use your answers to reply.'); f.consent.focus(); return; }
+    var checked = function (n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ''; };
+    var data = {
+      email: email, home: checked('home'), contract: checked('contract'),
+      has: Array.prototype.map.call(form.querySelectorAll('input[name="has"]:checked'), function (x) { return x.value; }),
+      question: f.question.value, website: f.website.value, consent: true, page: document.referrer
+    };
+    var btn = form.querySelector('button'); btn.disabled = true;
+    fetch('/api/contract-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { return r.ok && j.ok; }); })
+      .then(function (ok) {
+        if (ok) {
+          if (window.va) window.va('event', { name: 'contract_check_sent' });
+          form.querySelectorAll('fieldset,.field,.checkbox-row,button').forEach(function (el) { el.hidden = true; });
+          say('Thanks! We’ll email you within a few working days.');
+        } else { btn.disabled = false; say('Something went wrong. Please try again in a moment.'); }
+      })
+      .catch(function () { btn.disabled = false; say('Something went wrong. Please try again in a moment.'); });
+  });
+})();
+</script>
+</body>
+</html>

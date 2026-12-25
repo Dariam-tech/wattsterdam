@@ -132,6 +132,7 @@
     <li><strong>You can run the washing machine, dishwasher, car or heat pump when power is cheap, and can live with an expensive winter month:</strong> dynamic. It pays most with a car, a heat pump or a home battery that reacts to prices.</li>
     <li><strong>You have solar panels:</strong> compare what fixed and variable contracts pay you, after the fee, with the market price on a dynamic one, and check whether your inverter can stop sending power back when prices are negative.</li>
   </ul>
+  <aside class="next-step dark-card on-dark" aria-label="Personal contract check" style="margin:28px 0"><h2>Still not sure which one fits you?</h2><p>Tell us about your home in one minute and get a personal answer in plain English. Free while we test this.</p><a class="btn btn-lime" href="/advice/" data-cta="contract-check-inline">Get a personal contract check</a></aside>
 
   <details class="advanced">
   <summary>How we calculate this</summary>
@@ -157,7 +158,7 @@
     <li><a href="https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/Fiscale-sleuteltabel-2027-incl-correctie-tarieven-energiebelasting-zelfstandigenaftrek.pdf" rel="noopener">Rijksfinanciën: Fiscale sleuteltabel Belastingplan 2027</a>: energy tax on electricity in 2027.</li>
   </ul>
 </article>
-<div class="aside-col"><aside class="next-step dark-card on-dark" aria-label="Next step"><h2>What does 2027 mean for your bill?</h2><p>Use two numbers from your yearly bill to see your 2027 increase.</p><a class="btn btn-lime" href="/tools/solar-battery/">Check your 2027 bill</a></aside></div>
+<div class="aside-col"><aside class="next-step dark-card on-dark" aria-label="Next step"><h2>Which contract is best for you?</h2><p>Get a personal answer for your home, in plain English.</p><a class="btn btn-lime" href="/advice/" data-cta="contract-check-aside">Get a personal contract check</a></aside></div>
 </div>
 </div>
 </main>
@@ -175,5 +176,6 @@
   </div>
 </footer>
 
+<script>document.querySelectorAll("[data-cta]").forEach(function(a){a.addEventListener("click",function(){if(window.va)window.va("event",{name:"contract_check_click",data:{where:a.dataset.cta}})})});</script>
 </body>
 </html>
