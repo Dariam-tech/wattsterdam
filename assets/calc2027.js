@@ -90,6 +90,19 @@
     var v = readNumber(id, fallback);
     return v > MAX_RATE ? fallback : Math.max(v, 0);
   }
+  // Wording and visibility only: when a rate is above the cap (so readRate uses the default),
+  // say so under the field. The numbers used do not change.
+  function flagRate(id) {
+    var el = $(id), msg = $('err-' + id);
+    if (!el || !msg) return;
+    var v = readNumber(id, NaN);
+    var bad = v > MAX_RATE;
+    var ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x !== msg.id; });
+    if (bad) ids.push(msg.id);
+    el.setAttribute('aria-describedby', ids.join(' '));
+    msg.hidden = !bad;
+    if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
   // Yearly kWh from the bill: "2.200", "2,200" and "2 200" all mean 2200.
   function readKwh(id, fallback) {
     var t = clean(id);
@@ -127,6 +140,7 @@
     var feedin2026 = readRate('feedin-2026', PAY_2026);
     var capacity = readNumber('battery', 10);
     setText('feedin-min', '€' + minFeedIn.toFixed(3));
+    ['rate', 'feedin', 'feedin-2026', 'tlk-2026', 'tlk'].forEach(flagRate);
 
     var imp = readKwh('bill-import', 2200);
     var exp = readKwh('bill-export', 2700);
