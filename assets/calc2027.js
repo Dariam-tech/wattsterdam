@@ -90,10 +90,10 @@
     var v = readNumber(id, fallback);
     return v > MAX_RATE ? fallback : Math.max(v, 0);
   }
-  // Yearly kWh from the bill: "2.200", "2,200" and "2 200" all mean 2200.
   // Used when a kWh field is empty or has no number in it.
   var IMPORT_DEFAULT = 2200;
   var EXPORT_DEFAULT = 2700;
+  // Yearly kWh from the bill: "2.200", "2,200" and "2 200" all mean 2200.
   function parseKwh(id) {
     var t = clean(id);
     if (/^\d{1,3}([.,]\d{3})+$/.test(t)) t = t.replace(/[.,]/g, '');
@@ -118,14 +118,17 @@
     if (msg.textContent !== text) msg.textContent = text;
   }
   // An empty field (only spaces) and a lone "-" (half-typed) get no message. "€" on its own does.
+  // Rate fields also treat a lone decimal separator as half-typed: ".", ",", "-." and "-,".
+  function rawValue(id) { return String($(id).value).replace(/[\s\u00a0]/g, ''); }
   function halfTyped(id) {
-    var raw = String($(id).value).replace(/[\s\u00a0]/g, '');
+    var raw = rawValue(id);
     return raw === '' || raw === '-';
   }
+  function halfTypedRate(id) { return /^-?[.,]?$/.test(rawValue(id)); }
   function flagRate(id) {
     if (!$(id)) return;
     var v = readNumber(id, NaN), text = '';
-    if (halfTyped(id)) text = '';
+    if (halfTypedRate(id)) text = '';
     else if (!isFinite(v)) text = 'That isn\'t a number. Type it in euros, e.g. 0.30. Using the default until then.';
     else if (v < 0) text = 'That\'s below zero. Type the rate without a minus sign. Counting it as €0 until then.';
     else if (v > MAX_RATE) text = 'That looks like cents. Type it in euros, e.g. 0.30. Using the default until then.';
