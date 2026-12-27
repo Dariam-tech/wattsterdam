@@ -90,25 +90,54 @@
     var v = readNumber(id, fallback);
     return v > MAX_RATE ? fallback : Math.max(v, 0);
   }
-  // Wording and visibility only: when a rate is above the cap (so readRate uses the default),
-  // say so under the field. The numbers used do not change.
-  function flagRate(id) {
-    var el = $(id), msg = $('err-' + id);
-    if (!el || !msg) return;
-    var v = readNumber(id, NaN);
-    var bad = v > MAX_RATE;
-    var ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x !== msg.id; });
-    if (bad) ids.push(msg.id);
-    el.setAttribute('aria-describedby', ids.join(' '));
-    msg.hidden = !bad;
-    if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
-  }
   // Yearly kWh from the bill: "2.200", "2,200" and "2 200" all mean 2200.
-  function readKwh(id, fallback) {
+  // Used when a kWh field is empty or has no number in it.
+  var IMPORT_DEFAULT = 2200;
+  var EXPORT_DEFAULT = 2700;
+  function parseKwh(id) {
     var t = clean(id);
     if (/^\d{1,3}([.,]\d{3})+$/.test(t)) t = t.replace(/[.,]/g, '');
-    var v = t === '' ? NaN : parseFloat(t.replace(',', '.'));
+    return t === '' ? NaN : parseFloat(t.replace(',', '.'));
+  }
+  function readKwh(id, fallback) {
+    var v = parseKwh(id);
     return isFinite(v) ? Math.max(v, 0) : fallback;
+  }
+
+  // Messages only: say under the field what the calculator does with a value it can't use as
+  // typed. The numbers used do not change. Each message line is a role="status" live region
+  // that stays in the page; its text is written only when it changes, so it is announced once.
+  function showFieldError(id, text) {
+    var el = $(id), msg = $('err-' + id);
+    if (!el || !msg) return;
+    var before = el.getAttribute('aria-describedby') || '';
+    var ids = before.split(/\s+/).filter(function (x) { return x && x !== msg.id; });
+    if (text) ids.push(msg.id);
+    if (ids.join(' ') !== before) el.setAttribute('aria-describedby', ids.join(' '));
+    if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    if (msg.textContent !== text) msg.textContent = text;
+  }
+  // An empty field (only spaces) and a lone "-" (half-typed) get no message. "€" on its own does.
+  function halfTyped(id) {
+    var raw = String($(id).value).replace(/[\s\u00a0]/g, '');
+    return raw === '' || raw === '-';
+  }
+  function flagRate(id) {
+    if (!$(id)) return;
+    var v = readNumber(id, NaN), text = '';
+    if (halfTyped(id)) text = '';
+    else if (!isFinite(v)) text = 'That isn\'t a number. Type it in euros, e.g. 0.30. Using the default until then.';
+    else if (v < 0) text = 'That\'s below zero. Type the rate without a minus sign. Counting it as €0 until then.';
+    else if (v > MAX_RATE) text = 'That looks like cents. Type it in euros, e.g. 0.30. Using the default until then.';
+    showFieldError(id, text);
+  }
+  function flagKwh(id, fallback) {
+    if (!$(id)) return;
+    var v = parseKwh(id), text = '';
+    if (halfTyped(id)) text = '';
+    else if (!isFinite(v)) text = 'That isn\'t a number. Type just the number from your bill. Using ' + num(fallback) + ' kWh until then.';
+    else if (v < 0) text = 'That\'s below zero. Type the number from your bill without a minus sign. Counting it as 0 kWh until then.';
+    showFieldError(id, text);
   }
   // €0.10 rather than €0.100; keeps the third decimal only when it carries information.
   function fmtRate(x) {
@@ -142,8 +171,10 @@
     setText('feedin-min', '€' + minFeedIn.toFixed(3));
     ['rate', 'feedin', 'feedin-2026', 'tlk-2026', 'tlk'].forEach(flagRate);
 
-    var imp = readKwh('bill-import', 2200);
-    var exp = readKwh('bill-export', 2700);
+    var imp = readKwh('bill-import', IMPORT_DEFAULT);
+    var exp = readKwh('bill-export', EXPORT_DEFAULT);
+    flagKwh('bill-import', IMPORT_DEFAULT);
+    flagKwh('bill-export', EXPORT_DEFAULT);
     var netted = Math.min(imp, exp);
     var surplus = Math.max(exp - imp, 0);
     var salderingEffect = netted * Math.max(rate - feedin, 0);

@@ -31,7 +31,7 @@ Status: OK, STALE (past recheck date), MISSING.
 
 | Figure | Value | Used in | Source | Checked | Recheck | Status |
 |---|---|---|---|---|---|---|
-| All-in electricity price | €0.30/kWh (was €0.26 until 25 Dec 2026); range €0.28–€0.33 | house builder (RATE), exact calculator default, homepage coin, battery-trading and terugleverkosten guides | median of 12 published 1-year fixed offers from 1 Jan 2027, incl. VAT and 2027 energy tax (comparison sites: Wattig.nl tarieven 2027, cross-checked on Gaslicht.com); Research & Data, #42 | 2026-12-25 | 2027-01-25 (monthly) | OK |
+| All-in electricity price | €0.30/kWh (was €0.26 until 25 Dec 2026); range €0.28–€0.33 | house builder (RATE), exact calculator default and the "e.g. 0.30" examples in its hints and field messages (`tools/solar-battery/index.html`, `assets/calc2027.js`), homepage coin, battery-trading and terugleverkosten guides | median of 12 published 1-year fixed offers from 1 Jan 2027, incl. VAT and 2027 energy tax (comparison sites: Wattig.nl tarieven 2027, cross-checked on Gaslicht.com); Research & Data, #42 | 2026-12-25 | 2027-01-25 (monthly) | OK |
 | Gas price | €1.45/m³ + €370/yr fixed | house builder | assumption | 2026-11-24 | 2027-02 | OK |
 | Typical use per home type | apartment 2,000 / terraced 2,800 / detached 3,600 kWh; gas 900 / 1,200 / 1,900 m³ | house builder | Nibud/CBS via ANWB, rounded | 2026-11-24 | 2027-06 | OK |
 | Household use by size | 1: 1,640; 2: 2,550; 3: 3,080; 4: 3,600; 5+: 3,980 kWh | exact calculator, guides | Nibud/CBS via ANWB | 2026-11-14 | 2027-06 | OK |
