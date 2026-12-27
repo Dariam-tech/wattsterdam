@@ -367,6 +367,7 @@ figure.pic figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-heig
 .hint strong{font-weight:600}
 .hint-lead{margin:0 0 20px}
 .hint.field-error{color:var(--alert)}
+.hint.field-error:empty{margin:0}
 .field-link{margin:0 0 8px;font-size:14px}
 input[type=number],input[type=text],select{width:100%;height:52px;padding:0 14px;border:1.5px solid var(--edge);border-radius:var(--r-s);background:var(--white);color:var(--ink);font-size:16px}
 input[type=number],input[inputmode=decimal],input[inputmode=numeric]{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
