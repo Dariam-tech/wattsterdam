@@ -60,6 +60,7 @@
         <input class="short" type="text" id="bill-import" inputmode="numeric" aria-describedby="hint-import" autocomplete="off" value="2200">
         <span>kWh</span>
       </div>
+      <p class="hint field-error" id="err-bill-import" role="status"></p>
       <p class="hint" id="hint-import">Add up normaal and dal.</p>
     </div>
     <div class="field">
@@ -68,6 +69,7 @@
         <input class="short" type="text" id="bill-export" inputmode="numeric" aria-describedby="hint-export" autocomplete="off" value="2700">
         <span>kWh</span>
       </div>
+      <p class="hint field-error" id="err-bill-export" role="status"></p>
       <p class="hint" id="hint-export">Add up normaal and dal, or meter readings 2.8.1 and 2.8.2.</p>
     </div>
 
@@ -90,31 +92,31 @@
       <div class="field">
         <label for="rate">Your electricity rate in 2027 (all-in, incl. energy tax and VAT), €/kWh</label>
         <input type="text" id="rate" inputmode="decimal" autocomplete="off" aria-describedby="rates-unit hint-rate" value="0.30">
-        <p class="hint field-error" id="err-rate" hidden>That looks like cents. Type it in euros, e.g. 0.30. Using the default until then.</p>
+        <p class="hint field-error" id="err-rate" role="status"></p>
         <p class="hint" id="hint-rate">Default: €0.30, the median of 12 published 1-year fixed offers starting 1 January 2027 (€0.28 to €0.33), including the 2027 energy tax and VAT. Checked 25 December 2026.</p>
       </div>
       <div class="field">
         <label for="feedin">Feed-in payment from 2027 (terugleververgoeding), €/kWh</label>
         <input type="text" id="feedin" inputmode="decimal" autocomplete="off" aria-describedby="rates-unit hint-feedin">
-        <p class="hint field-error" id="err-feedin" hidden>That looks like cents. Type it in euros, e.g. 0.30. Using the default until then.</p>
+        <p class="hint field-error" id="err-feedin" role="status"></p>
         <p class="hint" id="hint-feedin">Filled in with the legal minimum for your rate: 50% of the supply price without energy tax and VAT (ACM), now <strong id="feedin-min">€0.080</strong>. Your supplier may pay more; check its "Modelcontract" page.</p>
       </div>
       <div class="field">
         <label for="feedin-2026">Feed-in payment for your 2026 surplus (terugleververgoeding), €/kWh</label>
         <input type="text" id="feedin-2026" inputmode="decimal" autocomplete="off" aria-describedby="rates-unit hint-feedin-2026" value="0.10">
-        <p class="hint field-error" id="err-feedin-2026" hidden>That looks like cents. Type it in euros, e.g. 0.30. Using the default until then.</p>
+        <p class="hint field-error" id="err-feedin-2026" role="status"></p>
         <p class="hint" id="hint-feedin-2026">Default: €0.10, typical for 2026 fixed contracts (€0.089 to €0.141, paid without VAT). Your surplus is what you sent back beyond what you took from the grid over the whole year; only that part gets this payment. Find the rate on your 2026 contract or annual bill.</p>
       </div>
       <div class="field">
         <label for="tlk-2026">Feed-in costs (terugleverkosten) today, in 2026, €/kWh</label>
         <input type="text" id="tlk-2026" inputmode="decimal" autocomplete="off" aria-describedby="rates-unit hint-tlk-2026" value="0.11">
-        <p class="hint field-error" id="err-tlk-2026" hidden>That looks like cents. Type it in euros, e.g. 0.30. Using the default until then.</p>
+        <p class="hint field-error" id="err-tlk-2026" role="status"></p>
         <p class="hint" id="hint-tlk-2026">Default: €0.11, the low end of what 2026 contracts charge per kWh fed back (€0.11 to €0.18). Set it to 0 if your contract has no feed-in costs.</p>
       </div>
       <div class="field">
         <label for="tlk">Feed-in costs (terugleverkosten) in 2027, €/kWh</label>
         <input type="text" id="tlk" inputmode="decimal" autocomplete="off" aria-describedby="rates-unit hint-tlk" value="0.055">
-        <p class="hint field-error" id="err-tlk" hidden>That looks like cents. Type it in euros, e.g. 0.30. Using the default until then.</p>
+        <p class="hint field-error" id="err-tlk" role="status"></p>
         <p class="hint" id="hint-tlk">Default: €0.055, typical for 2027 fixed and variable contracts (mostly €0.045 to €0.07). Most dynamic contracts charge none. Check your supplier's "Modelcontract" page.</p>
       </div>
     </details>
