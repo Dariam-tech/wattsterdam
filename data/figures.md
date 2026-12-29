@@ -31,7 +31,7 @@ Status: OK, STALE (past recheck date), MISSING.
 
 | Figure | Value | Used in | Source | Checked | Recheck | Status |
 |---|---|---|---|---|---|---|
-| All-in electricity price | €0.30/kWh (was €0.26 until 25 Dec 2026); range €0.28–€0.33 | house builder (RATE), exact calculator default and the "e.g. 0.30" examples in its hints and field messages (`tools/solar-battery/index.html`, `assets/calc2027.js`), homepage coin, battery-trading and terugleverkosten guides | median of 12 published 1-year fixed offers from 1 Jan 2027, incl. VAT and 2027 energy tax (comparison sites: Wattig.nl tarieven 2027, cross-checked on Gaslicht.com); Research & Data, #42 | 2026-12-25 | 2027-01-25 (monthly) | OK |
+| All-in electricity price | €0.30/kWh (was €0.26 until 25 Dec 2026); range €0.28–€0.33 | homepage `index.html` (RATE, coin, How-we-calculate table, €260/€346 text), exact calculator (`tools/solar-battery/index.html`, `assets/calc2027.js`), `guides/terugleverkosten/`, `guides/home-battery-trading/`, `llms.txt`; sources `src/house-builder/` (RATE) and `src/guide-pictures/pics.py`. Full list: see "Where the €0.30 appears" below the table | median of 12 published 1-year fixed offers from 1 Jan 2027, incl. VAT and 2027 energy tax (comparison sites: Wattig.nl tarieven 2027, cross-checked on Gaslicht.com); Research & Data, #42 | 2026-12-25 | 2027-01-25 (monthly) | OK |
 | Gas price | €1.45/m³ + €370/yr fixed | house builder | assumption | 2026-11-24 | 2027-02 | OK |
 | Typical use per home type | apartment 2,000 / terraced 2,800 / detached 3,600 kWh; gas 900 / 1,200 / 1,900 m³ | house builder | Nibud/CBS via ANWB, rounded | 2026-11-24 | 2027-06 | OK |
 | Household use by size | 1: 1,640; 2: 2,550; 3: 3,080; 4: 3,600; 5+: 3,980 kWh | exact calculator, guides | Nibud/CBS via ANWB | 2026-11-14 | 2027-06 | OK |
@@ -40,6 +40,30 @@ Status: OK, STALE (past recheck date), MISSING.
 | Panels cap per home type | apartment 8 / terraced 12 / detached 20 | house builder | assumption | 2026-12-02 | — | OK |
 | Home battery | 10 kWh, up to 600 kWh/yr delivered, €3,300–€7,000, 90% round trip, 6,000 cycles | house builder, battery guide | assumption; prices from comparison sites | 2026-12-02 | 2027-03 | OK |
 | Trading price gap after losses | ~€0.08/kWh normal day, ~€0.02 winter | battery guide | Energievergelijk (Jul 2025–Jun 2026) | 2026-11-25 | 2027-06 | OK |
+
+**Where the €0.30 appears** (all-in price row; checked on #59, 29 Dec 2026). At each price change, work through all three groups:
+
+- **Edit by hand: the price itself**
+  - `index.html`: `var RATE = 0.30` and its comment above it; coin "30¢" / "about 30 cents" (Why does my bill go up?); How-we-calculate table row "€0.30, including tax".
+  - `assets/calc2027.js`: default `readRate('rate', 0.30)`; the two "e.g. 0.30" field messages (examples, may stay for a small change).
+  - `tools/solar-battery/index.html`: input `value="0.30"` (must match the calc2027.js default); "e.g. 0.30 for 30 cents" hint; "Default: €0.30" hint; FAQ JSON-LD "€0.30"; worked example "about €0.30"; fine print "at €0.30/kWh all-in".
+  - `guides/terugleverkosten/index.html`: "about €0.30" (Saldering ends; Use more of your own solar power).
+  - `guides/home-battery-trading/index.html`: "about 30 cents" (NOM list item and verdict paragraph, twice there); picture text "about 30¢" (inline SVG).
+  - `llms.txt`: homepage line "EUR 0.30 … EUR 0.28-0.33", calculator line "EUR 0.30/kWh", battery-trading line "about EUR 0.30/kWh".
+  - `src/house-builder/Main.dc.html` and `src/house-builder/template2.html`: `var RATE = 0.30` (not served; keep in step). RATE is a literal in 3 files: one edit does not update the others.
+- **Follows RATE or the rate field automatically**
+  - `index.html` and both `src/house-builder/` files: `PAY = 0.5 * (RATE / 1.21 - 0.088)` and the bill formulas `e26`, `e27`.
+  - `index.html` prerender block (bills, "+€260", tiles, aria-labels): contains no literal €0.30, but its numbers come from RATE. Rerun `python3 src/prerender/prerender.py` after a change; never hand-edit.
+  - Calculator results (`calc2027.js` fills `#feedin-min` and `#extra` from the rate field). Their static HTML fallbacks "€0.080" and "+€346" are hand-written.
+- **Hand-written numbers worked out from the price** (recompute; they do not contain "0.30")
+  - `index.html`: meta description and JSON-LD "about €260"/"€346"; visible answer and FAQ €260/€346; battery "about €160 a year … 20 to 43 years".
+  - `tools/solar-battery/index.html`: JSON-LD "about €0.08", €346/€319; worked example €346/€319, "about €0.08 … about €10 more", "€484 + €10 − €148"; table +€248/+€233, +€346/+€319, +€178/+€143, +€525/+€475; fallbacks "€0.080" and "+€346".
+  - `llms.txt`: EUR 260, EUR 2,360 / 2,620, EUR 160, "20 to 43 years", "about EUR 0.080/kWh", EUR 346.
+  - This file: "Baselines QA checks against".
+
+**Known stale sources** (still say €0.26; not served today, fix tracked separately): fine print "€0.26 per unit" in `src/house-builder/Main.dc.html` and `src/house-builder/template2.html`; "about 26¢" in `src/guide-pictures/pics.py` (source of the battery-trading picture: rerunning it would put 26¢ back on the live guide).
+
+Not this price: "about €0.26" in `guides/read-your-energy-bill/` (the sample bill's own per-kWh rate); the €0.33 "normal fixed" example in `guides/energy-contracts/` and `llms.txt` (contracts guide line; cheap-hours contract example row, Selectra); the €0.08–€0.09 feed-in payments and €0.08 price gaps in the guides (other sources); `0.3` geometry in `src/house-builder/gen.py`.
 
 ## Baselines QA checks against
 
