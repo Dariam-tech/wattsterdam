@@ -44,7 +44,7 @@ Status: OK, STALE (past recheck date), MISSING.
 **Where the €0.30 appears** (all-in price row; checked on #59, 29 Dec 2026). At each price change, work through all three groups:
 
 - **Edit by hand: the price itself**
-  - `index.html`: `var RATE = 0.30` and its comment above it; coin "30¢" / "about 30 cents" (How it works); How-we-calculate table row "€0.30, including tax".
+  - `index.html`: `var RATE = 0.30` and its comment above it; coin "30¢" / "about 30 cents" (Why does my bill go up?); How-we-calculate table row "€0.30, including tax".
   - `assets/calc2027.js`: default `readRate('rate', 0.30)`; the two "e.g. 0.30" field messages (examples, may stay for a small change).
   - `tools/solar-battery/index.html`: input `value="0.30"` (must match the calc2027.js default); "e.g. 0.30 for 30 cents" hint; "Default: €0.30" hint; FAQ JSON-LD "€0.30"; worked example "about €0.30"; fine print "at €0.30/kWh all-in".
   - `guides/terugleverkosten/index.html`: "about €0.30" (Saldering ends; Use more of your own solar power).
@@ -63,7 +63,7 @@ Status: OK, STALE (past recheck date), MISSING.
 
 **Known stale sources** (still say €0.26; not served today, fix tracked separately): fine print "€0.26 per unit" in `src/house-builder/Main.dc.html` and `src/house-builder/template2.html`; "about 26¢" in `src/guide-pictures/pics.py` (source of the battery-trading picture: rerunning it would put 26¢ back on the live guide).
 
-Not this price: "about €0.26" in `guides/read-your-energy-bill/` (the sample bill's own per-kWh rate); the €0.08–€0.09 feed-in payments and €0.08 price gaps in the guides (other sources); `0.3` geometry in `src/house-builder/gen.py`.
+Not this price: "about €0.26" in `guides/read-your-energy-bill/` (the sample bill's own per-kWh rate); the €0.33 "normal fixed" example in `guides/energy-contracts/` and `llms.txt` (contracts guide line; cheap-hours contract example row, Selectra); the €0.08–€0.09 feed-in payments and €0.08 price gaps in the guides (other sources); `0.3` geometry in `src/house-builder/gen.py`.
 
 ## Baselines QA checks against
 
