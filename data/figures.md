@@ -61,7 +61,7 @@ Status: OK, STALE (past recheck date), MISSING.
   - `llms.txt`: EUR 260, EUR 2,360 / 2,620, EUR 160, "20 to 43 years", "about EUR 0.080/kWh", EUR 346.
   - This file: "Baselines QA checks against".
 
-**Known stale sources** (still say €0.26; not served today, fix tracked separately): fine print "€0.26 per unit" in `src/house-builder/Main.dc.html` and `src/house-builder/template2.html`; "about 26¢" in `src/guide-pictures/pics.py` (source of the battery-trading picture: rerunning it would put 26¢ back on the live guide).
+**Known stale sources:** none. Fixed 30 Dec 2026 (#61): the house-builder fine print in `src/house-builder/Main.dc.html` and `src/house-builder/template2.html` now says "€0.30 per unit", and `src/guide-pictures/pics.py` says "about 30¢" and uses the live tax-picture title and label, so rerunning it reproduces the live battery-trading pictures.
 
 Not this price: "about €0.26" in `guides/read-your-energy-bill/` (the sample bill's own per-kWh rate); the €0.33 "normal fixed" example in `guides/energy-contracts/` and `llms.txt` (contracts guide line; cheap-hours contract example row, Selectra); the €0.08–€0.09 feed-in payments and €0.08 price gaps in the guides (other sources); `0.3` geometry in `src/house-builder/gen.py`.
 

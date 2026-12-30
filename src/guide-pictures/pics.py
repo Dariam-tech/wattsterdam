@@ -48,7 +48,7 @@ def meter(x, y):
             + T(x + 17, y + 18, "0", 14, 700, BLUE, "middle"))
 
 # ---- 1. NOM ----
-t, y = title(["NOM pays: each unit you store saves you", "about 26¢ you’d otherwise pay (from 2027)"], "NOM = nul op de meter, “zero on the meter”")
+t, y = title(["NOM pays: each unit you store saves you", "about 30¢ you’d otherwise pay (from 2027)"], "NOM = nul op de meter, “zero on the meter”")
 top = y + 22
 cols = [(66, "Midday", "Panels make more", "than you use"), (180, "Afternoon", "The battery stores", "the spare power"), (294, "Evening", "It powers cooking,", "lights and TV")]
 g = t
@@ -91,7 +91,7 @@ g += foot(H2 - 10, "Illustrative day. Source: Energievergelijk, Jul 2025–Jun 2
 trade = svg(H2, g, "Bar chart of an example day: power costs 6 cents at 13:00, when the battery charges, and 16 cents at 18:00, when it is used or sold. After losses about 8 cents a unit is left on a normal day, 2 cents in winter")
 
 # ---- 3. Tax trap (waterfall) ----
-t, y = title(["Selling stored grid power back loses about", "5¢ a unit, because the tax is not refunded"], "Charging and selling back one unit from 2027, cents")
+t, y = title(["Without the tax fix, selling stored power", "back loses about 5¢ a unit"], "Charging and selling back one unit from 2027, cents")
 base = y + 168; sc = 7.2
 bars = [("Power", 0, 7, LBLUE, "7"), ("Energy tax", 7, 18, NAVY, "+11"), ("You pay", 0, 18, NAVY, "18"), ("Sold back", 5, 18, MGREY, "−13"), ("Your loss", 0, 5, RED, "5")]
 bw, step, x0 = 46, 64, 30
@@ -115,7 +115,7 @@ g += f'<rect x="14" y="{by}" width="332" height="40" fill="{LGREY}"/>'
 g += T(24, by + 17, "The next home that uses this power pays the", 11.5, 700) + T(24, by + 32, "tax again: the same unit is taxed twice", 11.5)
 H3 = by + 64
 g += foot(H3 - 10, "Bought at 6¢, sold at 14¢ before tax; 90% returns. Rounded.")
-tax = svg(H3, g, "Waterfall: power 7 cents plus energy tax 11 cents means you pay 18 cents to charge one unit; selling it back returns 13 cents with no tax back, so you lose about 5 cents")
+tax = svg(H3, g, "Without the tax fix: power 7 cents plus energy tax 11 cents means you pay 18 cents to charge one unit; selling it back returns 13 cents with no tax back, so you lose about 5 cents")
 
 for n, s in (("nom", nom), ("trade", trade), ("tax", tax)):
     open(f"{n}.svg", "w").write(s)
