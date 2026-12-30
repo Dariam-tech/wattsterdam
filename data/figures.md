@@ -26,6 +26,10 @@ Status: OK, STALE (past recheck date), MISSING.
 | Terugleverkosten 2026 | €0.11–€0.18/kWh | terugleverkosten guide, exact calculator default €0.11 | Energievergelijk | 2026-11-14 | — | OK |
 | Terugleverkosten 2027 | mostly €0.042–€0.074/kWh incl. VAT; default €0.055 | terugleverkosten guide, contracts guide, exact calculator | Zonnesaldo, Energievergelijk | 2026-11-13 | 2027-01 | OK |
 | Cheap-hours contract example | €0.3113 cheap / €0.3972 other / €0.3302 1-yr fixed, incl. tax | contracts guide | Selectra (Dec 2026) | 2026-12-07 | 2027-03 | OK |
+| Time-of-use hours, Contract A | cheap 10:00–17:00 and 22:00–05:00 every day, all year; dear 05:00–10:00 and 17:00–22:00 | contracts guide (table, FAQ JSON-LD), llms.txt | Selectra, cheap-hours contracts compared (8 Oct 2026) | 2026-10-08 (source date; added to register 2026-12-30, #56) | 2027-03 | OK |
+| Time-of-use hours, Contract B | cheap 10:00–17:00 and 22:00–07:00; dear 07:00–10:00 and 17:00–22:00 | contracts guide | Selectra, cheap-hours contracts compared (8 Oct 2026) | 2026-10-08 (source date; added to register 2026-12-30, #56) | 2027-03 | OK |
+| Time-of-use hours, Contract C | hours change on 1 April and 1 October; winter cheap 01:00–06:00 and 12:00–16:00, dear 16:00–01:00 (winter hours valid until 31 Mar 2027) | contracts guide, llms.txt ("change their hours twice a year") | Selectra, cheap-hours contracts compared (8 Oct 2026) | 2026-10-08 (source date; added to register 2026-12-30, #56) | 2027-03 (before the 1 April change) | OK |
+| Time-of-use break-even, October 2026 offers | about 53% of use in cheap hours | contracts guide (text, FAQ JSON-LD), llms.txt | Selectra, cheap-hours contracts compared (8 Oct 2026) | 2026-10-08 (source date; added to register 2026-12-30, #56) | 2027-03 | OK |
 
 ## Household and model assumptions (changes need Business Owner approval)
 
