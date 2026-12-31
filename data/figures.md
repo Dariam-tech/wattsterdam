@@ -13,7 +13,7 @@ Status: OK, STALE (past recheck date), MISSING.
 | Tax credit (vermindering energiebelasting) 2027 | €519.58 excl. VAT = €628.69 incl. | bill guide | Rijksoverheid | 2026-11-14 | 2027-09 | OK |
 | Feed-in payment 2026 (surplus) | €0.10/kWh, paid without VAT; published range on 2026 fixed contracts €0.089–€0.141; ACM publishes no average; until 31 Dec 2026 the payment only has to be "reasonable" | house builder (PAY26), exact calculator default (feedin-2026) | suppliers' published 2026 tariff sheets (Modelcontract), ACM ConsuWijzer; Research & Data, #42 | 2026-12-25 | — (2026 closed) | OK |
 | Feed-in payment minimum from 2027 | ≥ 50% of supply price excl. energy tax and VAT, until 1 Jan 2030 | exact calculator, terugleverkosten guide | ACM ConsuWijzer | 2026-11-14 | 2027-06 | OK |
-| Double energy tax fix for home batteries | From 1 Jan 2027 suppliers may leave out energy tax on power only stored and sent back; voluntary; smart meter data; EVs not covered | battery guide, llms.txt | Rijksoverheid news 7 Dec 2026 | 2026-12-07 | 2027-02 (which suppliers apply it) | OK |
+| Double energy tax fix for home batteries | From 1 Jan 2027 suppliers may leave out energy tax on power only stored and sent back; voluntary; for example smart meter data; no fixed metering requirements, suppliers may ask for an extra meter; EVs not covered | battery guide, llms.txt | Rijksoverheid news 7 Dec 2026; Solar Magazine 10 Dec 2026 (VEH warning on meter requirements) | 2026-12-07 | 2027-02 (which suppliers apply it) | OK |
 | Time-dependent grid tariffs | Planned from 2029, decision early 2027 | battery guide | ACM | 2026-11-25 | 2027-03 | OK |
 
 ## Grid and supplier costs
