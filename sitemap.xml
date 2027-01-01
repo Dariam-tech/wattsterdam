@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.wattsterdam.nl/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://www.wattsterdam.nl/tools/solar-battery/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -22,22 +22,22 @@
   </url>
   <url>
     <loc>https://www.wattsterdam.nl/guides/read-your-energy-bill/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.wattsterdam.nl/guides/terugleverkosten/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.wattsterdam.nl/guides/home-battery-trading/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.wattsterdam.nl/guides/energy-contracts/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

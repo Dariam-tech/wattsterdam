@@ -51,7 +51,7 @@ Status: OK, STALE (past recheck date), MISSING.
   - `index.html`: `var RATE = 0.30` and its comment above it; coin "30¢" / "about 30 cents" (Why does my bill go up?); How-we-calculate table row "€0.30, including tax".
   - `assets/calc2027.js`: default `readRate('rate', 0.30)`; the two "e.g. 0.30" field messages (examples, may stay for a small change).
   - `tools/solar-battery/index.html`: input `value="0.30"` (must match the calc2027.js default); "e.g. 0.30 for 30 cents" hint; "Default: €0.30" hint; FAQ JSON-LD "€0.30"; worked example "about €0.30"; fine print "at €0.30/kWh all-in".
-  - `guides/terugleverkosten/index.html`: "about €0.30" (Saldering ends; Use more of your own solar power).
+  - `guides/terugleverkosten/index.html`: "about €0.30" (Saldering has ended; Use more of your own solar power).
   - `guides/home-battery-trading/index.html`: "about 30 cents" (NOM list item and verdict paragraph, twice there); picture text "about 30¢" (inline SVG).
   - `llms.txt`: homepage line "EUR 0.30 … EUR 0.28-0.33", calculator line "EUR 0.30/kWh", battery-trading line "about EUR 0.30/kWh".
   - `src/house-builder/Main.dc.html` and `src/house-builder/template2.html`: `var RATE = 0.30` (not served; keep in step). RATE is a literal in 3 files: one edit does not update the others.
