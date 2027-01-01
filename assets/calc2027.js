@@ -199,15 +199,15 @@
     var surplusText = '';
     if (surplus > 0) {
       surplusText = 'The ' + num(surplus) + ' kWh you feed back beyond that earned about €' + fmtRate(feedin2026) + ' per kWh in 2026 and earns €'
-        + fmtRate(feedin) + ' from 2027, which '
+        + fmtRate(feedin) + ' since 2027, which '
         + (shown[1] >= 0 ? 'adds ' + eur(shown[1]) : 'saves ' + eur(-shown[1])) + '. ';
     }
-    setText('explain', 'Today ' + num(netted) + ' kWh of what you feed back is netted against what you take from the grid, worth your full rate of €'
-      + fmtRate(rate) + ' per kWh. From 2027 it earns the feed-in payment of about €' + fmtRate(feedin) + ' instead (+\u2060' + eur(shown[0]) + '). '
+    setText('explain', 'Until the end of 2026, ' + num(netted) + ' kWh of what you fed back was netted against what you took from the grid. Since 1 January 2027 you pay your full rate of €'
+      + fmtRate(rate) + ' per kWh for it, and what you feed back earns only the feed-in payment of about €' + fmtRate(feedin) + ' (+\u2060' + eur(shown[0]) + '). '
       + surplusText
       + (shown[2] <= 0
-        ? 'Feed-in costs drop from about €' + fmtRate(fees2026) + ' to €' + fmtRate(fees) + ' per kWh, which saves ' + eur(-shown[2]) + '.'
-        : 'Feed-in costs rise from about €' + fmtRate(fees2026) + ' to €' + fmtRate(fees) + ' per kWh, which adds ' + eur(shown[2]) + '.'));
+        ? 'Feed-in costs are lower in 2027: about €' + fmtRate(fees) + ' per kWh instead of €' + fmtRate(fees2026) + ' in 2026, which saves ' + eur(-shown[2]) + '.'
+        : 'Feed-in costs are higher in 2027: about €' + fmtRate(fees) + ' per kWh instead of €' + fmtRate(fees2026) + ' in 2026, which adds ' + eur(shown[2]) + '.'));
     setText('export-earn', eur(exp * (feedin - fees)) + ' a year');
     setText('export-earn-note', num(exp) + ' kWh × (€' + fmtRate(feedin) + ' feed-in payment − €' + fmtRate(fees) + ' feed-in costs)');
 

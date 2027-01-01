@@ -8,3 +8,4 @@ Every mistake that reached the live site, turned into a check. Owner: QA. Run al
 | 2 | 2026-12-07 | PR #20 → #21 | all guides | Pictures and SVG text are checked like body text: their claims match the current page. |
 | 3 | 2026-12-25 | #24 | all guides with a worked example | The rows of a worked example, as shown, add up to the total shown, or the page says the amounts are rounded (and by how much they can differ). |
 | 4 | 2026-12-25 | #24 | all guides | Every comparison sentence ("cancels almost all of X", "roughly half", "most of") is true for the numbers shown on the page. Re-check these whenever a number they depend on changes. |
+| 5 | 2027-01-01 | #58 / PR #68 | `/tools/solar-battery/` result explanation, and any text built by a script | When wording changes because a date passes, also search the text strings in `assets/*.js` (grep with `--include=*.js`) and read the rendered result with JavaScript on, not only the HTML. |
